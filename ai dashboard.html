@@ -1,0 +1,4461 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+
+<title>AureonAI Pro</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+:root{
+    --bg:#05070c;
+    --bg2:#080b12;
+    --panel:#0b1018;
+    --panel2:#0e141f;
+    --panel3:#121a27;
+
+    --border:rgba(255,255,255,.075);
+    --border2:rgba(255,255,255,.12);
+
+    --text:#f5f7ff;
+    --soft:#dce1ee;
+    --muted:#7e899d;
+    --muted2:#566176;
+
+    --primary:#6675ff;
+    --purple:#9569ff;
+    --cyan:#5ecbff;
+    --green:#52d99b;
+    --red:#ff6c83;
+
+    --radius:18px;
+}
+
+html,
+body{
+    width:100%;
+    height:100%;
+}
+
+body{
+    overflow:hidden;
+    color:var(--text);
+    font-family:Inter,Arial,sans-serif;
+
+    background:
+        radial-gradient(
+            circle at 50% -20%,
+            rgba(102,117,255,.19),
+            transparent 38%
+        ),
+        radial-gradient(
+            circle at 100% 50%,
+            rgba(149,105,255,.08),
+            transparent 30%
+        ),
+        #05070c;
+}
+
+button,
+textarea{
+    font-family:inherit;
+}
+
+button{
+    -webkit-tap-highlight-color:transparent;
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+
+    background-image:
+        linear-gradient(
+            rgba(255,255,255,.012) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(255,255,255,.012) 1px,
+            transparent 1px
+        );
+
+    background-size:42px 42px;
+
+    mask-image:
+        linear-gradient(
+            to bottom,
+            black,
+            transparent 75%
+        );
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.header{
+    position:fixed;
+    top:0;
+    left:0;
+    right:0;
+    height:68px;
+    z-index:40;
+
+    display:flex;
+    align-items:center;
+    gap:11px;
+
+    padding:0 16px;
+
+    border-bottom:1px solid var(--border);
+
+    background:rgba(5,7,12,.78);
+
+    backdrop-filter:blur(25px);
+    -webkit-backdrop-filter:blur(25px);
+}
+
+.menu{
+    width:42px;
+    height:42px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border:1px solid var(--border);
+    border-radius:12px;
+
+    background:#0d131e;
+    color:#fff;
+
+    cursor:pointer;
+    transition:.2s;
+}
+
+.menu:hover{
+    background:#131b29;
+    border-color:rgba(102,117,255,.35);
+}
+
+.menu-lines{
+    width:18px;
+}
+
+.menu-lines span{
+    display:block;
+    width:100%;
+    height:2px;
+    margin:4px 0;
+    border-radius:10px;
+    background:#e8ebf4;
+}
+
+.logo{
+    width:40px;
+    height:40px;
+    flex:none;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:13px;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--primary),
+            var(--purple)
+        );
+
+    box-shadow:
+        0 10px 35px
+        rgba(102,117,255,.23);
+}
+
+.logo svg{
+    width:23px;
+    height:23px;
+}
+
+.brand{
+    min-width:0;
+}
+
+.brand strong{
+    display:block;
+    font-size:14px;
+    font-weight:800;
+    letter-spacing:-.35px;
+}
+
+.brand small{
+    display:block;
+    margin-top:2px;
+
+    color:#59647a;
+    font-size:7px;
+    letter-spacing:1px;
+}
+
+.header-right{
+    margin-left:auto;
+
+    display:flex;
+    align-items:center;
+    gap:7px;
+}
+
+.status{
+    display:flex;
+    align-items:center;
+    gap:6px;
+
+    padding:7px 9px;
+
+    border:1px solid var(--border);
+    border-radius:9px;
+
+    background:#0c121c;
+
+    color:#7f899d;
+    font-size:8px;
+    font-weight:700;
+}
+
+.status-dot{
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:var(--green);
+    box-shadow:0 0 10px rgba(82,217,155,.7);
+}
+
+.active-model{
+    max-width:150px;
+
+    overflow:hidden;
+    white-space:nowrap;
+    text-overflow:ellipsis;
+
+    padding:8px 11px;
+
+    border:1px solid rgba(102,117,255,.22);
+    border-radius:9px;
+
+    background:rgba(102,117,255,.08);
+
+    color:#b7bfff;
+
+    font-size:9px;
+    font-weight:700;
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.overlay{
+    position:fixed;
+    inset:0;
+    z-index:50;
+
+    background:rgba(0,0,0,.7);
+
+    backdrop-filter:blur(5px);
+
+    opacity:0;
+    visibility:hidden;
+
+    transition:.25s;
+}
+
+.overlay.show{
+    opacity:1;
+    visibility:visible;
+}
+
+.sidebar{
+    position:fixed;
+    left:0;
+    top:0;
+    bottom:0;
+
+    width:320px;
+    max-width:88vw;
+
+    z-index:60;
+
+    overflow:hidden;
+
+    border-right:1px solid var(--border);
+
+    background:
+        radial-gradient(
+            circle at 0 0,
+            rgba(102,117,255,.13),
+            transparent 32%
+        ),
+        #080c14;
+
+    box-shadow:
+        25px 0 90px
+        rgba(0,0,0,.5);
+
+    transform:translateX(-105%);
+
+    transition:
+        transform .4s
+        cubic-bezier(.22,1,.36,1);
+}
+
+.sidebar.show{
+    transform:translateX(0);
+}
+
+.sidebar-header{
+    height:68px;
+
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    padding:0 15px;
+
+    border-bottom:1px solid var(--border);
+}
+
+.sidebar-title{
+    font-size:15px;
+    font-weight:800;
+}
+
+.pro{
+    display:inline-block;
+
+    margin-left:4px;
+    padding:3px 5px;
+
+    border-radius:5px;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--primary),
+            var(--purple)
+        );
+
+    font-size:7px;
+    font-weight:800;
+}
+
+.close{
+    width:34px;
+    height:34px;
+
+    margin-left:auto;
+
+    border:1px solid var(--border);
+    border-radius:10px;
+
+    background:#111824;
+
+    color:#dce2ef;
+    font-size:19px;
+
+    cursor:pointer;
+}
+
+.sidebar-body{
+    height:calc(100% - 68px);
+
+    overflow-y:auto;
+
+    padding:18px 15px 30px;
+}
+
+.section{
+    margin-bottom:24px;
+}
+
+.section-title{
+    margin-bottom:9px;
+
+    color:#5f6b80;
+
+    font-size:8px;
+    font-weight:800;
+
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+}
+
+.model-card{
+    position:relative;
+
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    width:100%;
+
+    margin-bottom:7px;
+    padding:11px;
+
+    border:1px solid var(--border);
+    border-radius:14px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #0c121d,
+            #0a0f17
+        );
+
+    cursor:pointer;
+
+    transition:.2s;
+}
+
+.model-card:hover{
+    transform:translateX(2px);
+    border-color:rgba(102,117,255,.3);
+}
+
+.model-card.active{
+    border-color:rgba(102,117,255,.4);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(102,117,255,.13),
+            rgba(149,105,255,.04)
+        );
+}
+
+.model-card.active::before{
+    content:"";
+
+    position:absolute;
+    left:0;
+    top:8px;
+    bottom:8px;
+
+    width:2px;
+
+    border-radius:5px;
+
+    background:
+        linear-gradient(
+            var(--primary),
+            var(--purple)
+        );
+}
+
+.model-icon{
+    width:39px;
+    height:39px;
+    flex:none;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:11px;
+
+    background:#151d2b;
+}
+
+.model-card.active .model-icon{
+    background:
+        linear-gradient(
+            135deg,
+            var(--primary),
+            var(--purple)
+        );
+}
+
+.model-icon svg{
+    width:20px;
+    height:20px;
+}
+
+.model-info{
+    flex:1;
+    min-width:0;
+}
+
+.model-name{
+    font-size:10px;
+    font-weight:700;
+}
+
+.model-desc{
+    overflow:hidden;
+    margin-top:3px;
+
+    color:var(--muted);
+
+    font-size:7.5px;
+
+    white-space:nowrap;
+    text-overflow:ellipsis;
+}
+
+.model-tag{
+    display:inline-block;
+
+    margin-top:5px;
+    padding:3px 5px;
+
+    border-radius:4px;
+
+    background:#121a28;
+
+    color:#778399;
+
+    font-size:6.5px;
+    font-weight:800;
+}
+
+.model-card.active .model-tag{
+    color:#a9b1ff;
+    background:rgba(102,117,255,.1);
+}
+
+.radio{
+    width:10px;
+    height:10px;
+
+    border:1px solid #566176;
+    border-radius:50%;
+}
+
+.model-card.active .radio{
+    border:3px solid #7b86ff;
+    background:white;
+}
+
+.behavior{
+    display:flex;
+    align-items:center;
+    gap:9px;
+
+    width:100%;
+
+    margin-bottom:6px;
+    padding:10px;
+
+    border:1px solid var(--border);
+    border-radius:11px;
+
+    background:#0c121c;
+
+    cursor:pointer;
+    transition:.2s;
+}
+
+.behavior:hover{
+    background:#111927;
+    border-color:rgba(102,117,255,.25);
+}
+
+.behavior.active{
+    background:rgba(102,117,255,.075);
+    border-color:rgba(102,117,255,.3);
+}
+
+.behavior-icon{
+    width:29px;
+    height:29px;
+    flex:none;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:8px;
+
+    background:#151d2b;
+    color:#aeb6ff;
+
+    font-size:8px;
+    font-weight:800;
+}
+
+.behavior-name{
+    color:#e8ebf4;
+    font-size:9px;
+    font-weight:700;
+}
+
+.behavior-desc{
+    margin-top:3px;
+    color:#707b91;
+    font-size:7px;
+}
+
+/* SIDEBAR ACTIONS */
+
+.side-actions{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:7px;
+}
+
+.side-action{
+    min-height:42px;
+
+    border:1px solid var(--border);
+    border-radius:11px;
+
+    background:#0d141f;
+
+    color:#aeb6c8;
+
+    font-size:8px;
+    font-weight:700;
+
+    cursor:pointer;
+    transition:.2s;
+}
+
+.side-action:hover{
+    background:#141d2c;
+    border-color:rgba(102,117,255,.3);
+    color:white;
+}
+
+/* =========================
+   APP
+========================= */
+
+.app{
+    height:100vh;
+    padding-top:68px;
+}
+
+.chat{
+    height:100%;
+    overflow-y:auto;
+
+    padding:
+        30px
+        15px
+        175px;
+
+    scroll-behavior:smooth;
+}
+
+.chat-inner{
+    width:100%;
+    max-width:920px;
+    margin:auto;
+}
+
+/* =========================
+   DASHBOARD WELCOME
+========================= */
+
+.welcome{
+    min-height:67vh;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+
+    padding:40px 10px;
+
+    text-align:center;
+}
+
+.welcome-orb{
+    position:relative;
+
+    width:82px;
+    height:82px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:25px;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--primary),
+            var(--purple)
+        );
+
+    box-shadow:
+        0 25px 70px
+        rgba(102,117,255,.25);
+
+    animation:float 4s ease-in-out infinite;
+}
+
+.welcome-orb::before{
+    content:"";
+
+    position:absolute;
+    inset:-10px;
+
+    border:1px solid rgba(102,117,255,.16);
+    border-radius:30px;
+}
+
+@keyframes float{
+    0%,100%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-6px);
+    }
+}
+
+.welcome-orb svg{
+    width:44px;
+    height:44px;
+}
+
+.welcome h1{
+    margin-top:26px;
+
+    font-size:32px;
+    font-weight:800;
+
+    letter-spacing:-1.5px;
+}
+
+.welcome h1 span{
+    background:
+        linear-gradient(
+            90deg,
+            #fff,
+            #9fa8ff
+        );
+
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+}
+
+.welcome p{
+    max-width:590px;
+
+    margin-top:10px;
+
+    color:#7d879a;
+
+    font-size:11px;
+    line-height:1.8;
+}
+
+.dashboard-stats{
+    display:flex;
+    justify-content:center;
+    gap:7px;
+
+    margin-top:18px;
+}
+
+.stat{
+    padding:7px 10px;
+
+    border:1px solid var(--border);
+    border-radius:8px;
+
+    background:rgba(12,18,29,.65);
+
+    color:#79849a;
+
+    font-size:7px;
+}
+
+.stat b{
+    color:#dbe0ed;
+}
+
+.quick-grid{
+    width:min(100%,650px);
+
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+
+    gap:8px;
+
+    margin-top:25px;
+}
+
+.quick{
+    min-height:58px;
+
+    padding:12px 14px;
+
+    border:1px solid var(--border);
+    border-radius:13px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(14,20,32,.86),
+            rgba(9,14,23,.8)
+        );
+
+    color:#aeb6c8;
+
+    text-align:left;
+
+    cursor:pointer;
+
+    transition:.2s;
+}
+
+.quick:hover{
+    transform:translateY(-2px);
+
+    border-color:rgba(102,117,255,.3);
+
+    background:#111827;
+
+    box-shadow:
+        0 10px 30px
+        rgba(0,0,0,.18);
+}
+
+.quick-title{
+    display:block;
+
+    color:#e5e9f2;
+
+    font-size:9px;
+    font-weight:700;
+}
+
+.quick-desc{
+    display:block;
+
+    margin-top:4px;
+
+    color:#687389;
+
+    font-size:7px;
+}
+
+/* =========================
+   MESSAGES
+========================= */
+
+.message{
+    display:flex;
+    align-items:flex-start;
+
+    gap:11px;
+
+    margin-bottom:28px;
+
+    animation:
+        messageIn .35s
+        cubic-bezier(.22,1,.36,1);
+}
+
+@keyframes messageIn{
+    from{
+        opacity:0;
+        transform:translateY(9px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.message.user{
+    justify-content:flex-end;
+}
+
+.avatar{
+    width:36px;
+    height:36px;
+    flex:none;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:11px;
+
+    background:#151d2b;
+
+    color:#aab3c8;
+
+    font-size:7px;
+    font-weight:800;
+}
+
+.message.ai .avatar{
+    background:
+        linear-gradient(
+            135deg,
+            var(--primary),
+            var(--purple)
+        );
+
+    color:#fff;
+
+    box-shadow:
+        0 8px 25px
+        rgba(102,117,255,.17);
+}
+
+.message.user .avatar{
+    order:2;
+}
+
+.bubble{
+    max-width:89%;
+
+    overflow-wrap:anywhere;
+
+    color:var(--soft);
+
+    font-size:12px;
+    line-height:1.75;
+}
+
+.message.user .bubble{
+    padding:11px 14px;
+
+    border:1px solid rgba(255,255,255,.07);
+
+    border-radius:
+        17px
+        5px
+        17px
+        17px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #17223a,
+            #111a2b
+        );
+
+    color:#edf0f8;
+}
+
+/* =========================
+   AI CONTENT
+========================= */
+
+.ai-content{
+    color:#dfe4ef;
+}
+
+.ai-content p{
+    margin-bottom:14px;
+}
+
+.ai-content p:last-child{
+    margin-bottom:0;
+}
+
+.ai-content h1,
+.ai-content h2,
+.ai-content h3{
+    color:#fff;
+    font-weight:800;
+    line-height:1.35;
+}
+
+.ai-content h1{
+    margin:25px 0 12px;
+    font-size:22px;
+}
+
+.ai-content h2{
+    margin:22px 0 10px;
+    font-size:17px;
+}
+
+.ai-content h3{
+    margin:18px 0 9px;
+    font-size:14px;
+}
+
+.ai-content strong{
+    color:white;
+}
+
+.ai-content ul,
+.ai-content ol{
+    margin:
+        8px
+        0
+        16px
+        21px;
+}
+
+.ai-content li{
+    margin:6px 0;
+}
+
+.ai-content li::marker{
+    color:#8993ff;
+}
+
+.ai-content blockquote{
+    margin:16px 0;
+    padding:11px 14px;
+
+    border-left:3px solid var(--primary);
+    border-radius:0 10px 10px 0;
+
+    background:rgba(102,117,255,.055);
+
+    color:#aeb7ca;
+}
+
+.inline-code{
+    padding:2px 5px;
+
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:5px;
+
+    background:#121a28;
+
+    color:#cbd2ff;
+
+    font-family:"JetBrains Mono",monospace;
+    font-size:10px;
+}
+
+/* =========================
+   CODE BOX
+========================= */
+
+.code-box{
+    margin:17px 0 19px;
+
+    overflow:hidden;
+
+    border:1px solid rgba(102,117,255,.18);
+    border-radius:15px;
+
+    background:#06090f;
+
+    box-shadow:
+        0 15px 45px
+        rgba(0,0,0,.2);
+}
+
+.code-header{
+    min-height:45px;
+
+    display:flex;
+    align-items:center;
+
+    gap:8px;
+
+    padding:7px 9px;
+
+    border-bottom:1px solid var(--border);
+
+    background:
+        linear-gradient(
+            90deg,
+            #101725,
+            #0c121e
+        );
+}
+
+.code-dots{
+    display:flex;
+    gap:4px;
+}
+
+.code-dot{
+    width:6px;
+    height:6px;
+
+    border-radius:50%;
+
+    background:#4d586b;
+}
+
+.code-language{
+    padding:5px 7px;
+
+    border-radius:5px;
+
+    background:#151d2b;
+
+    color:#9da7bc;
+
+    font-size:8px;
+    font-weight:700;
+}
+
+.code-actions{
+    display:flex;
+    gap:5px;
+
+    margin-left:auto;
+}
+
+.code-btn{
+    padding:6px 8px;
+
+    border:1px solid var(--border);
+    border-radius:7px;
+
+    background:#141b29;
+
+    color:#aeb6c8;
+
+    font-size:7px;
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:.2s;
+}
+
+.code-btn:hover{
+    color:white;
+    background:#1a2333;
+    border-color:rgba(102,117,255,.35);
+}
+
+.code-btn.zip{
+    color:#b7beff;
+}
+
+.code-btn.success{
+    color:var(--green);
+    border-color:rgba(82,217,155,.2);
+}
+
+.code{
+    margin:0;
+
+    padding:16px;
+
+    overflow:auto;
+
+    color:#d9dff0;
+
+    font-family:"JetBrains Mono",monospace;
+
+    font-size:10.5px;
+    line-height:1.7;
+
+    tab-size:2;
+}
+
+/* =========================
+   TABLE
+========================= */
+
+.table-wrap{
+    width:100%;
+    overflow-x:auto;
+    margin:16px 0;
+}
+
+.ai-table{
+    width:100%;
+    min-width:440px;
+
+    border-collapse:collapse;
+
+    font-size:10px;
+}
+
+.ai-table th,
+.ai-table td{
+    padding:9px 10px;
+    border:1px solid var(--border);
+    text-align:left;
+}
+
+.ai-table th{
+    background:#141c2b;
+    color:#f3f5fa;
+}
+
+.ai-table td{
+    background:#0b111b;
+    color:#b9c1d2;
+}
+
+/* =========================
+   THINKING
+========================= */
+
+.thinking{
+    display:flex;
+    align-items:flex-start;
+
+    gap:11px;
+
+    margin-bottom:27px;
+}
+
+.thinking-card{
+    width:min(100%,510px);
+
+    padding:14px;
+
+    border:1px solid rgba(102,117,255,.16);
+    border-radius:15px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(15,22,35,.96),
+            rgba(9,13,22,.96)
+        );
+}
+
+.thinking-top{
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.thinking-icon{
+    width:28px;
+    height:28px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:8px;
+
+    background:rgba(102,117,255,.1);
+    color:#8792ff;
+}
+
+.thinking-title{
+    font-size:10px;
+    font-weight:700;
+}
+
+.thinking-model{
+    margin-left:auto;
+
+    color:#657087;
+
+    font-size:7px;
+}
+
+.thinking-line{
+    display:flex;
+    align-items:center;
+
+    gap:7px;
+
+    margin-top:9px;
+
+    color:#929caf;
+
+    font-size:9px;
+}
+
+.thinking-dot{
+    width:5px;
+    height:5px;
+
+    border-radius:50%;
+
+    background:#7782ff;
+
+    animation:pulse 1s infinite;
+}
+
+@keyframes pulse{
+    0%,100%{
+        opacity:.25;
+        transform:scale(.8);
+    }
+
+    50%{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+.thinking-bar{
+    height:2px;
+
+    margin-top:10px;
+
+    overflow:hidden;
+
+    border-radius:20px;
+
+    background:#151c2a;
+}
+
+.thinking-bar::after{
+    content:"";
+
+    display:block;
+
+    width:35%;
+    height:100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            var(--primary),
+            var(--purple),
+            transparent
+        );
+
+    animation:loading 1.2s infinite;
+}
+
+@keyframes loading{
+    from{
+        transform:translateX(-140%);
+    }
+
+    to{
+        transform:translateX(360%);
+    }
+}
+
+/* =========================
+   RESPONSE FOOTER
+========================= */
+
+.response-footer{
+    display:flex;
+    align-items:center;
+    gap:6px;
+
+    margin-top:11px;
+
+    color:#5f697e;
+    font-size:7px;
+}
+
+.response-action{
+    padding:5px 7px;
+
+    border:1px solid var(--border);
+    border-radius:6px;
+
+    background:#0c121d;
+
+    color:#788298;
+
+    font-size:7px;
+
+    cursor:pointer;
+}
+
+.response-action:hover{
+    color:#fff;
+    background:#151d2b;
+}
+
+/* =========================
+   COMPOSER
+========================= */
+
+.composer-wrap{
+    position:fixed;
+
+    left:0;
+    right:0;
+    bottom:0;
+
+    z-index:30;
+
+    padding:
+        13px
+        15px
+        max(13px,env(safe-area-inset-bottom));
+
+    background:
+        linear-gradient(
+            transparent,
+            rgba(5,7,12,.96) 40%
+        );
+}
+
+.composer{
+    max-width:920px;
+    margin:auto;
+
+    padding:7px;
+
+    border:1px solid rgba(120,135,255,.18);
+    border-radius:18px;
+
+    background:rgba(10,15,25,.95);
+
+    box-shadow:
+        0 -10px 50px
+        rgba(0,0,0,.3);
+
+    backdrop-filter:blur(20px);
+}
+
+.image-preview{
+    position:relative;
+
+    display:none;
+
+    width:68px;
+    height:68px;
+
+    margin:2px 2px 7px;
+}
+
+.image-preview.show{
+    display:block;
+}
+
+.image-preview img{
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+
+    border-radius:10px;
+}
+
+.remove-image{
+    position:absolute;
+
+    top:-6px;
+    right:-6px;
+
+    width:19px;
+    height:19px;
+
+    border:1px solid var(--border);
+    border-radius:50%;
+
+    background:#202938;
+
+    color:white;
+
+    cursor:pointer;
+}
+
+.input-row{
+    display:flex;
+    align-items:flex-end;
+    gap:7px;
+}
+
+.plus,
+.send{
+    width:42px;
+    height:42px;
+    flex:none;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:12px;
+
+    cursor:pointer;
+}
+
+.plus{
+    border:1px solid var(--border);
+
+    background:#131b29;
+
+    color:#e8ebf4;
+
+    font-size:22px;
+}
+
+.plus:hover{
+    background:#192233;
+}
+
+.send{
+    border:0;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--primary),
+            var(--purple)
+        );
+
+    box-shadow:
+        0 7px 22px
+        rgba(102,117,255,.22);
+}
+
+.send:active{
+    transform:scale(.94);
+}
+
+textarea{
+    flex:1;
+
+    min-height:42px;
+    max-height:135px;
+
+    resize:none;
+
+    outline:none;
+    border:0;
+
+    background:transparent;
+
+    padding:11px 3px;
+
+    color:#fff;
+
+    font-size:11px;
+    line-height:20px;
+}
+
+textarea::placeholder{
+    color:#626c80;
+}
+
+.file{
+    display:none;
+}
+
+/* =========================
+   TOAST
+========================= */
+
+.toast{
+    position:fixed;
+
+    left:50%;
+    bottom:100px;
+
+    z-index:100;
+
+    padding:10px 13px;
+
+    border:1px solid var(--border);
+    border-radius:10px;
+
+    background:#151d2c;
+
+    color:#e6e9f2;
+
+    font-size:8px;
+
+    opacity:0;
+    pointer-events:none;
+
+    transform:translate(-50%,12px);
+
+    transition:.25s;
+}
+
+.toast.show{
+    opacity:1;
+    transform:translate(-50%,0);
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:650px){
+
+    .header{
+        height:62px;
+        padding:0 10px;
+    }
+
+    .app{
+        padding-top:62px;
+    }
+
+    .status{
+        display:none;
+    }
+
+    .brand small{
+        display:none;
+    }
+
+    .chat{
+        padding:
+            22px
+            10px
+            155px;
+    }
+
+    .welcome{
+        min-height:65vh;
+    }
+
+    .welcome h1{
+        font-size:26px;
+    }
+
+    .welcome p{
+        font-size:9.5px;
+    }
+
+    .dashboard-stats{
+        flex-wrap:wrap;
+    }
+
+    .quick-grid{
+        gap:7px;
+    }
+
+    .quick{
+        min-height:54px;
+        padding:10px;
+    }
+
+    .bubble{
+        max-width:91%;
+    }
+
+    .code{
+        font-size:9.5px;
+    }
+
+    .code-actions{
+        gap:3px;
+    }
+
+    .code-btn{
+        padding:5px 6px;
+        font-size:6.5px;
+    }
+}
+
+@media(max-width:430px){
+
+    .quick-grid{
+        grid-template-columns:1fr;
+    }
+
+    .active-model{
+        max-width:110px;
+    }
+
+    .brand strong{
+        font-size:13px;
+    }
+
+    .logo{
+        width:37px;
+        height:37px;
+    }
+
+    .menu{
+        width:39px;
+        height:39px;
+    }
+
+    .code-language{
+        display:none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay" id="overlay"></div>
+
+<!-- =========================
+     SIDEBAR
+========================= -->
+
+<aside class="sidebar" id="sidebar">
+
+    <div class="sidebar-header">
+
+        <div class="logo">
+            <svg viewBox="0 0 24 24" fill="none">
+                <circle
+                    cx="12"
+                    cy="12"
+                    r="8"
+                    stroke="white"
+                    stroke-width="1.8"
+                />
+                <path
+                    d="M8 12c0-2.5 1.8-4.5 4-4.5s4 2 4 4.5-1.8 4.5-4 4.5"
+                    stroke="white"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                />
+            </svg>
+        </div>
+
+        <div class="sidebar-title">
+            AureonAI
+            <span class="pro">PRO</span>
+        </div>
+
+        <button class="close" id="close">×</button>
+
+    </div>
+
+    <div class="sidebar-body">
+
+        <div class="section">
+
+            <div class="section-title">
+                AI Models
+            </div>
+
+            <div class="model-card active" data-model="aureon">
+
+                <div class="model-icon">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <circle cx="12" cy="12" r="8"
+                            stroke="white" stroke-width="1.8"/>
+                        <path
+                            d="M8 12c0-2.5 1.8-4.5 4-4.5s4 2 4 4.5-1.8 4.5-4 4.5"
+                            stroke="white"
+                            stroke-width="1.8"
+                            stroke-linecap="round"/>
+                    </svg>
+                </div>
+
+                <div class="model-info">
+                    <div class="model-name">Aureon AI</div>
+                    <div class="model-desc">
+                        Conversational intelligence
+                    </div>
+                    <span class="model-tag">GENERAL</span>
+                </div>
+
+                <div class="radio"></div>
+
+            </div>
+
+            <div class="model-card" data-model="qwen">
+
+                <div class="model-icon">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path
+                            d="M6 5h7a5 5 0 0 1 5 5v4a5 5 0 0 1-5 5H8l-3 2v-6"
+                            stroke="white"
+                            stroke-width="1.7"
+                            stroke-linejoin="round"/>
+                        <path
+                            d="M9 10h6M9 13h4"
+                            stroke="white"
+                            stroke-width="1.7"
+                            stroke-linecap="round"/>
+                    </svg>
+                </div>
+
+                <div class="model-info">
+                    <div class="model-name">Qwen AI</div>
+                    <div class="model-desc">
+                        Qwen language intelligence
+                    </div>
+                    <span class="model-tag">GENERAL</span>
+                </div>
+
+                <div class="radio"></div>
+
+            </div>
+
+            <div class="model-card" data-model="deepseek">
+
+                <div class="model-icon">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path
+                            d="M6 17c1.5-6 3-9 6-9 2.2 0 3.4 1.8 5 1.8 1 0 1.4-.6 1.8-1.4"
+                            stroke="white"
+                            stroke-width="1.7"
+                            stroke-linecap="round"/>
+                        <path
+                            d="M6 17c2 1.5 5 2 8 1"
+                            stroke="white"
+                            stroke-width="1.7"
+                            stroke-linecap="round"/>
+                    </svg>
+                </div>
+
+                <div class="model-info">
+                    <div class="model-name">DeepSeek V3.1</div>
+                    <div class="model-desc">
+                        Reasoning and coding
+                    </div>
+                    <span class="model-tag">REASONING</span>
+                </div>
+
+                <div class="radio"></div>
+
+            </div>
+
+            <div class="model-card" data-model="kimi">
+
+                <div class="model-icon">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path
+                            d="M7 5v14M7 12l9-7M7 12l9 7"
+                            stroke="white"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"/>
+                        <path
+                            d="M16 5v14"
+                            stroke="white"
+                            stroke-width="1.8"
+                            stroke-linecap="round"/>
+                    </svg>
+                </div>
+
+                <div class="model-info">
+                    <div class="model-name">Kimi K2.1</div>
+                    <div class="model-desc">
+                        Long-context intelligence
+                    </div>
+                    <span class="model-tag">LONG CONTEXT</span>
+                </div>
+
+                <div class="radio"></div>
+
+            </div>
+
+        </div>
+
+        <div class="section">
+
+            <div class="section-title">
+                AI Behavior
+            </div>
+
+            <div class="behavior active" data-behavior="Profesional">
+                <div class="behavior-icon">P</div>
+                <div>
+                    <div class="behavior-name">Profesional</div>
+                    <div class="behavior-desc">
+                        Formal, rapi, dan terstruktur
+                    </div>
+                </div>
+            </div>
+
+            <div class="behavior" data-behavior="Bisnis">
+                <div class="behavior-icon">B</div>
+                <div>
+                    <div class="behavior-name">Bisnis</div>
+                    <div class="behavior-desc">
+                        Strategi dan solusi bisnis
+                    </div>
+                </div>
+            </div>
+
+            <div class="behavior" data-behavior="Coding">
+                <div class="behavior-icon">&lt;/&gt;</div>
+                <div>
+                    <div class="behavior-name">Coding</div>
+                    <div class="behavior-desc">
+                        Programming dan debugging
+                    </div>
+                </div>
+            </div>
+
+            <div class="behavior" data-behavior="Trending">
+                <div class="behavior-icon">T</div>
+                <div>
+                    <div class="behavior-name">Trending</div>
+                    <div class="behavior-desc">
+                        Fokus topik terkini
+                    </div>
+                </div>
+            </div>
+
+            <div class="behavior" data-behavior="Analisis">
+                <div class="behavior-icon">A</div>
+                <div>
+                    <div class="behavior-name">Analisis</div>
+                    <div class="behavior-desc">
+                        Logis dan mendalam
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="section">
+
+            <div class="section-title">
+                Workspace
+            </div>
+
+            <div class="side-actions">
+
+                <button class="side-action" id="newChat">
+                    + New Chat
+                </button>
+
+                <button class="side-action" id="exportAll">
+                    Export Semua
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</aside>
+
+<!-- =========================
+     HEADER
+========================= -->
+
+<header class="header">
+
+    <button class="menu" id="menu">
+
+        <div class="menu-lines">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+    </button>
+
+    <div class="logo">
+
+        <svg viewBox="0 0 24 24" fill="none">
+            <circle
+                cx="12"
+                cy="12"
+                r="8"
+                stroke="white"
+                stroke-width="1.8"
+            />
+
+            <path
+                d="M8 12c0-2.5 1.8-4.5 4-4.5s4 2 4 4.5-1.8 4.5-4 4.5"
+                stroke="white"
+                stroke-width="1.8"
+                stroke-linecap="round"
+            />
+        </svg>
+
+    </div>
+
+    <div class="brand">
+        <strong>AureonAI</strong>
+        <small>PRO FUTURISTIC INTELLIGENCE</small>
+    </div>
+
+    <div class="header-right">
+
+        <div class="status">
+            <span class="status-dot"></span>
+            SYSTEM ONLINE
+        </div>
+
+        <div class="active-model" id="activeModel">
+            Aureon AI
+        </div>
+
+    </div>
+
+</header>
+
+<!-- =========================
+     CHAT
+========================= -->
+
+<main class="app">
+
+    <section class="chat" id="chat">
+
+        <div class="chat-inner" id="chatInner">
+
+            <div class="welcome" id="welcome">
+
+                <div class="welcome-orb">
+
+                    <svg viewBox="0 0 24 24" fill="none">
+
+                        <circle
+                            cx="12"
+                            cy="12"
+                            r="8"
+                            stroke="white"
+                            stroke-width="1.7"
+                        />
+
+                        <path
+                            d="M8 12c0-2.5 1.8-4.5 4-4.5s4 2 4 4.5-1.8 4.5-4 4.5"
+                            stroke="white"
+                            stroke-width="1.7"
+                            stroke-linecap="round"
+                        />
+
+                    </svg>
+
+                </div>
+
+                <h1>
+                    Welcome to <span>AureonAI</span>
+                </h1>
+
+                <p>
+                    Workspace AI premium untuk percakapan,
+                    coding, analisis, strategi, dan berbagai
+                    kebutuhan produktivitas.
+                </p>
+
+                <div class="dashboard-stats">
+
+                    <div class="stat">
+                        Model <b>4</b>
+                    </div>
+
+                    <div class="stat">
+                        Modes <b>5</b>
+                    </div>
+
+                    <div class="stat">
+                        ZIP Export <b>ON</b>
+                    </div>
+
+                    <div class="stat">
+                        System <b>Online</b>
+                    </div>
+
+                </div>
+
+                <div class="quick-grid">
+
+                    <button
+                        class="quick"
+                        data-text="Jelaskan konsep ini secara profesional dan mudah dipahami.">
+
+                        <span class="quick-title">
+                            Penjelasan Profesional
+                        </span>
+
+                        <span class="quick-desc">
+                            Jawaban rapi dan mudah dipahami
+                        </span>
+
+                    </button>
+
+                    <button
+                        class="quick"
+                        data-text="Bantu saya membuat kode yang rapi, modern, dan siap digunakan.">
+
+                        <span class="quick-title">
+                            Generate Code
+                        </span>
+
+                        <span class="quick-desc">
+                            Buat kode siap digunakan
+                        </span>
+
+                    </button>
+
+                    <button
+                        class="quick"
+                        data-text="Analisis masalah ini secara mendalam dan berikan solusi terbaik secara terstruktur.">
+
+                        <span class="quick-title">
+                            Deep Analysis
+                        </span>
+
+                        <span class="quick-desc">
+                            Analisis dan solusi terstruktur
+                        </span>
+
+                    </button>
+
+                    <button
+                        class="quick"
+                        data-text="Buat strategi bisnis yang efektif berdasarkan masalah yang saya berikan.">
+
+                        <span class="quick-title">
+                            Business Strategy
+                        </span>
+
+                        <span class="quick-desc">
+                            Strategi bisnis yang efektif
+                        </span>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- =========================
+     COMPOSER
+========================= -->
+
+<div class="composer-wrap">
+
+    <div class="composer">
+
+        <div class="image-preview" id="imagePreview">
+
+            <img id="preview" alt="Preview">
+
+            <button
+                class="remove-image"
+                id="removeImage">
+                ×
+            </button>
+
+        </div>
+
+        <div class="input-row">
+
+            <button
+                class="plus"
+                id="plus">
+                +
+            </button>
+
+            <textarea
+                id="prompt"
+                rows="1"
+                placeholder="Tulis pesan untuk AureonAI..."
+                autocomplete="off"></textarea>
+
+            <button
+                class="send"
+                id="send">
+
+                <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none">
+
+                    <path
+                        d="M21 3L10 14"
+                        stroke="white"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                    />
+
+                    <path
+                        d="M21 3L14 21L10 14L3 10L21 3Z"
+                        stroke="white"
+                        stroke-width="2"
+                        stroke-linejoin="round"
+                    />
+
+                </svg>
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<input
+    type="file"
+    class="file"
+    id="file"
+    accept="image/*">
+
+<div class="toast" id="toast"></div>
+
+<script>
+
+/* =====================================================
+   STATE
+===================================================== */
+
+let model = "aureon";
+let behavior = "Profesional";
+
+let imageFile = null;
+let lastPrompt = "";
+
+let chatHistory = [];
+
+
+/* =====================================================
+   ELEMENTS
+===================================================== */
+
+const sidebar =
+    document.getElementById("sidebar");
+
+const overlay =
+    document.getElementById("overlay");
+
+const chat =
+    document.getElementById("chat");
+
+const chatInner =
+    document.getElementById("chatInner");
+
+const prompt =
+    document.getElementById("prompt");
+
+const file =
+    document.getElementById("file");
+
+
+/* =====================================================
+   SIDEBAR
+===================================================== */
+
+document
+    .getElementById("menu")
+    .onclick = () => {
+
+        sidebar.classList.add("show");
+        overlay.classList.add("show");
+
+    };
+
+
+function closeSidebar(){
+
+    sidebar.classList.remove("show");
+    overlay.classList.remove("show");
+
+}
+
+
+document
+    .getElementById("close")
+    .onclick =
+    closeSidebar;
+
+
+overlay.onclick =
+    closeSidebar;
+
+
+/* =====================================================
+   MODEL
+===================================================== */
+
+document
+    .querySelectorAll(".model-card")
+    .forEach(card => {
+
+        card.onclick = () => {
+
+            document
+                .querySelectorAll(".model-card")
+                .forEach(x =>
+                    x.classList.remove("active")
+                );
+
+            card.classList.add("active");
+
+            model =
+                card.dataset.model;
+
+            document
+                .getElementById("activeModel")
+                .textContent =
+                modelName();
+
+            closeSidebar();
+
+            toast(
+                modelName() +
+                " dipilih"
+            );
+
+        };
+
+    });
+
+
+function modelName(){
+
+    const names = {
+
+        aureon:"Aureon AI",
+        qwen:"Qwen AI",
+        deepseek:"DeepSeek V3.1",
+        kimi:"Kimi K2.1"
+
+    };
+
+    return names[model] || "Aureon AI";
+
+}
+
+
+/* =====================================================
+   BEHAVIOR
+===================================================== */
+
+document
+    .querySelectorAll(".behavior")
+    .forEach(item => {
+
+        item.onclick = () => {
+
+            document
+                .querySelectorAll(".behavior")
+                .forEach(x =>
+                    x.classList.remove("active")
+                );
+
+            item.classList.add("active");
+
+            behavior =
+                item.dataset.behavior;
+
+            closeSidebar();
+
+            toast(
+                "Mode: " +
+                behavior
+            );
+
+        };
+
+    });
+
+
+/* =====================================================
+   QUICK PROMPTS
+===================================================== */
+
+document
+    .querySelectorAll(".quick")
+    .forEach(button => {
+
+        button.onclick = () => {
+
+            prompt.value =
+                button.dataset.text;
+
+            prompt.focus();
+
+            autoHeight();
+
+        };
+
+    });
+
+
+/* =====================================================
+   NEW CHAT
+===================================================== */
+
+document
+    .getElementById("newChat")
+    .onclick = newChat;
+
+
+function newChat(){
+
+    chatInner.innerHTML = `
+
+        <div class="welcome" id="welcome">
+
+            <div class="welcome-orb">
+
+                <svg viewBox="0 0 24 24" fill="none">
+
+                    <circle
+                        cx="12"
+                        cy="12"
+                        r="8"
+                        stroke="white"
+                        stroke-width="1.7"
+                    />
+
+                    <path
+                        d="M8 12c0-2.5 1.8-4.5 4-4.5s4 2 4 4.5-1.8 4.5-4 4.5"
+                        stroke="white"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                    />
+
+                </svg>
+
+            </div>
+
+            <h1>
+                New <span>Workspace</span>
+            </h1>
+
+            <p>
+                Percakapan baru siap digunakan.
+                Pilih model dan mulai membuat sesuatu.
+            </p>
+
+            <div class="dashboard-stats">
+
+                <div class="stat">
+                    Model <b>${escapeHTML(modelName())}</b>
+                </div>
+
+                <div class="stat">
+                    Mode <b>${escapeHTML(behavior)}</b>
+                </div>
+
+            </div>
+
+        </div>
+
+    `;
+
+    chatHistory = [];
+    lastPrompt = "";
+
+    closeSidebar();
+
+    toast("Workspace baru dibuat");
+
+}
+
+
+/* =====================================================
+   IMAGE
+===================================================== */
+
+document
+    .getElementById("plus")
+    .onclick = () =>
+        file.click();
+
+
+file.onchange = () => {
+
+    const selected =
+        file.files[0];
+
+    if(!selected)
+        return;
+
+    if(
+        !selected.type.startsWith("image/")
+    ){
+
+        toast(
+            "File harus berupa gambar"
+        );
+
+        file.value = "";
+
+        return;
+
+    }
+
+    imageFile = selected;
+
+    const reader =
+        new FileReader();
+
+    reader.onload = event => {
+
+        document
+            .getElementById("preview")
+            .src =
+            event.target.result;
+
+        document
+            .getElementById("imagePreview")
+            .classList.add("show");
+
+    };
+
+    reader.readAsDataURL(selected);
+
+};
+
+
+document
+    .getElementById("removeImage")
+    .onclick = () => {
+
+        imageFile = null;
+
+        file.value = "";
+
+        document
+            .getElementById("imagePreview")
+            .classList.remove("show");
+
+    };
+
+
+/* =====================================================
+   TEXTAREA
+===================================================== */
+
+prompt.oninput =
+    autoHeight;
+
+
+function autoHeight(){
+
+    prompt.style.height =
+        "auto";
+
+    prompt.style.height =
+        Math.min(
+            prompt.scrollHeight,
+            135
+        ) + "px";
+
+}
+
+
+prompt.onkeydown = event => {
+
+    if(
+        event.key === "Enter" &&
+        !event.shiftKey
+    ){
+
+        event.preventDefault();
+
+        sendMessage();
+
+    }
+
+};
+
+
+document
+    .getElementById("send")
+    .onclick =
+    sendMessage;
+
+
+/* =====================================================
+   SEND
+===================================================== */
+
+async function sendMessage(){
+
+    const text =
+        prompt.value.trim();
+
+    if(
+        !text &&
+        !imageFile
+    )
+        return;
+
+    lastPrompt = text;
+
+    document
+        .getElementById("welcome")
+        ?.remove();
+
+    if(text){
+
+        addUserMessage(
+            escapeHTML(text)
+        );
+
+    }
+
+    if(imageFile){
+
+        addImage(imageFile);
+
+    }
+
+    const request =
+        buildPrompt(text);
+
+    prompt.value = "";
+
+    prompt.style.height =
+        "42px";
+
+    imageFile = null;
+
+    file.value = "";
+
+    document
+        .getElementById("imagePreview")
+        .classList.remove("show");
+
+    const thinking =
+        showThinking();
+
+    try{
+
+        const result =
+            await callAPI(request);
+
+        thinking.remove();
+
+        await addAIMessage(
+            result
+        );
+
+    }catch(error){
+
+        console.error(error);
+
+        thinking.remove();
+
+        await addAIMessage(
+            "Terjadi kendala saat menghubungi model AI. Silakan periksa koneksi atau coba kembali."
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   SYSTEM PROMPT
+===================================================== */
+
+function buildPrompt(text){
+
+    return `
+Anda adalah ${modelName()}.
+
+Mode perilaku:
+${behavior}
+
+ATURAN RESPONS:
+
+1. Jawab dalam Bahasa Indonesia kecuali diminta bahasa lain.
+2. Jangan gunakan emoji.
+3. Jawab secara natural, jelas, dan profesional.
+4. Gunakan paragraf pendek.
+5. Gunakan heading Markdown jika pembahasan panjang.
+6. Gunakan bullet list jika diperlukan.
+7. Gunakan numbered list untuk langkah.
+8. Gunakan tabel Markdown jika membantu.
+9. Jika diminta kode, berikan fenced code block.
+10. Selalu gunakan label bahasa pada fenced code block.
+11. Jangan memasukkan penjelasan ke dalam code block.
+12. Berikan kode yang rapi dan siap digunakan.
+13. Jangan menampilkan JSON mentah API.
+14. Jangan menampilkan metadata API.
+15. Jangan menampilkan informasi internal API.
+16. Jangan mengarang informasi.
+17. Jika tidak tahu, katakan dengan jelas.
+18. Hindari pengulangan.
+19. Utamakan jawaban langsung.
+20. Jika membuat kode, usahakan kode dapat langsung disimpan menjadi file.
+
+PERTANYAAN PENGGUNA:
+
+${text}
+`.trim();
+
+}
+
+
+/* =====================================================
+   API ROUTER
+===================================================== */
+
+async function callAPI(text){
+
+    let url = "";
+
+    if(model === "aureon"){
+
+        url =
+            "https://api.kyzznekoo.my.id/api/ai/cici?prompt=" +
+            encodeURIComponent(text);
+
+    }
+
+    else if(model === "qwen"){
+
+        url =
+            "https://api.kyzznekoo.my.id/api/ai/qwen?q=" +
+            encodeURIComponent(text) +
+            "&prompt=" +
+            encodeURIComponent(text);
+
+    }
+
+    else if(model === "deepseek"){
+
+        url =
+            "https://api.nexray.eu.cc/ai/llamacoder?text=" +
+            encodeURIComponent(text) +
+            "&model=deepseek-v3.1";
+
+    }
+
+    else if(model === "kimi"){
+
+        url =
+            "https://api.nexray.eu.cc/ai/llamacoder?text=" +
+            encodeURIComponent(text) +
+            "&model=kimi-k2.1";
+
+    }
+
+    if(!url)
+        throw new Error("Model tidak ditemukan");
+
+    const response =
+        await fetch(
+            url,
+            {
+                method:"GET",
+                headers:{
+                    "Accept":
+                        "application/json,text/plain,*/*"
+                }
+            }
+        );
+
+    if(!response.ok){
+
+        throw new Error(
+            "HTTP " +
+            response.status
+        );
+
+    }
+
+    const contentType =
+        response.headers.get(
+            "content-type"
+        ) || "";
+
+    if(
+        contentType.includes(
+            "application/json"
+        )
+    ){
+
+        const data =
+            await response.json();
+
+        return extractAnswer(data);
+
+    }
+
+    return cleanAnswer(
+        await response.text()
+    );
+
+}
+
+
+/* =====================================================
+   RESPONSE PARSER
+===================================================== */
+
+function extractAnswer(data){
+
+    if(typeof data === "string")
+        return cleanAnswer(data);
+
+    const possible = [
+
+        data?.data?.message?.chat,
+        data?.data?.message,
+        data?.data?.chat,
+        data?.data?.response,
+        data?.data?.answer,
+        data?.message?.chat,
+        data?.message,
+        data?.chat,
+        data?.answer,
+        data?.response,
+        data?.result,
+        data?.text,
+        data?.output,
+        data?.content
+
+    ];
+
+    for(const value of possible){
+
+        if(
+            typeof value === "string" &&
+            value.trim()
+        ){
+
+            return cleanAnswer(value);
+
+        }
+
+    }
+
+    const recursive =
+        findText(data);
+
+    if(recursive)
+        return cleanAnswer(recursive);
+
+    throw new Error(
+        "Response AI tidak ditemukan"
+    );
+
+}
+
+
+function findText(object){
+
+    if(
+        !object ||
+        typeof object !== "object"
+    )
+        return null;
+
+    for(
+        const key of Object.keys(object)
+    ){
+
+        const value =
+            object[key];
+
+        if(
+            typeof value === "string" &&
+            value.trim() &&
+            [
+                "chat",
+                "answer",
+                "response",
+                "text",
+                "content",
+                "output"
+            ].includes(
+                key.toLowerCase()
+            )
+        ){
+
+            return value;
+
+        }
+
+        if(
+            typeof value === "object"
+        ){
+
+            const result =
+                findText(value);
+
+            if(result)
+                return result;
+
+        }
+
+    }
+
+    return null;
+
+}
+
+
+function cleanAnswer(text){
+
+    let result =
+        String(text).trim();
+
+    if(
+        result.startsWith("{") &&
+        result.endsWith("}")
+    ){
+
+        try{
+
+            return extractAnswer(
+                JSON.parse(result)
+            );
+
+        }catch{}
+
+    }
+
+    return result;
+
+}
+
+
+/* =====================================================
+   THINKING
+===================================================== */
+
+function showThinking(){
+
+    const wrapper =
+        document.createElement("div");
+
+    wrapper.className =
+        "thinking";
+
+    wrapper.innerHTML = `
+
+        <div class="avatar">
+            AI
+        </div>
+
+        <div class="thinking-card">
+
+            <div class="thinking-top">
+
+                <div class="thinking-icon">
+
+                    <svg
+                        width="14"
+                        height="14"
+                        viewBox="0 0 24 24"
+                        fill="none">
+
+                        <circle
+                            cx="12"
+                            cy="12"
+                            r="8"
+                            stroke="currentColor"
+                            stroke-width="1.7"
+                        />
+
+                        <path
+                            d="M12 8v4l2.5 2"
+                            stroke="currentColor"
+                            stroke-width="1.7"
+                            stroke-linecap="round"
+                        />
+
+                    </svg>
+
+                </div>
+
+                <div class="thinking-title">
+                    Thinking
+                </div>
+
+                <div class="thinking-model">
+                    ${escapeHTML(modelName())}
+                </div>
+
+            </div>
+
+            <div
+                class="thinking-line"
+                data-thinking>
+
+                <span class="thinking-dot"></span>
+
+                Menganalisis permintaan
+
+            </div>
+
+            <div class="thinking-bar"></div>
+
+        </div>
+
+    `;
+
+    chatInner.appendChild(wrapper);
+
+    const line =
+        wrapper.querySelector(
+            "[data-thinking]"
+        );
+
+    const stages = [
+
+        "Menganalisis permintaan",
+        "Memahami konteks",
+        "Menyusun jawaban",
+        "Memeriksa struktur respons",
+        "Menyiapkan hasil akhir"
+
+    ];
+
+    let index = 0;
+
+    const timer =
+        setInterval(
+            () => {
+
+                index =
+                    (index + 1) %
+                    stages.length;
+
+                line.innerHTML = `
+
+                    <span class="thinking-dot"></span>
+
+                    ${stages[index]}
+
+                `;
+
+            },
+            750
+        );
+
+    wrapper._timer = timer;
+
+    const originalRemove =
+        wrapper.remove.bind(wrapper);
+
+    wrapper.remove = () => {
+
+        clearInterval(
+            wrapper._timer
+        );
+
+        originalRemove();
+
+    };
+
+    scrollBottom();
+
+    return wrapper;
+
+}
+
+
+/* =====================================================
+   USER MESSAGE
+===================================================== */
+
+function addUserMessage(text){
+
+    const message =
+        document.createElement("div");
+
+    message.className =
+        "message user";
+
+    message.innerHTML = `
+
+        <div class="avatar">
+            USER
+        </div>
+
+        <div class="bubble">
+            ${text}
+        </div>
+
+    `;
+
+    chatInner.appendChild(message);
+
+    chatHistory.push({
+        type:"user",
+        text
+    });
+
+    scrollBottom();
+
+}
+
+
+/* =====================================================
+   IMAGE MESSAGE
+===================================================== */
+
+function addImage(selected){
+
+    const reader =
+        new FileReader();
+
+    reader.onload =
+        event => {
+
+            const message =
+                document.createElement("div");
+
+            message.className =
+                "message user";
+
+            message.innerHTML = `
+
+                <div class="avatar">
+                    USER
+                </div>
+
+                <div class="bubble">
+
+                    <img
+                        src="${event.target.result}"
+                        alt="Gambar pengguna"
+                        style="
+                            width:230px;
+                            max-width:100%;
+                            max-height:260px;
+                            object-fit:cover;
+                            display:block;
+                            border-radius:12px;
+                        "
+                    >
+
+                </div>
+
+            `;
+
+            chatInner.appendChild(
+                message
+            );
+
+            scrollBottom();
+
+        };
+
+    reader.readAsDataURL(selected);
+
+}
+
+
+/* =====================================================
+   AI MESSAGE
+===================================================== */
+
+async function addAIMessage(text){
+
+    const message =
+        document.createElement("div");
+
+    message.className =
+        "message ai";
+
+    const contentId =
+        "ai-" +
+        Date.now();
+
+    message.innerHTML = `
+
+        <div class="avatar">
+            AI
+        </div>
+
+        <div class="bubble">
+
+            <div
+                class="ai-content"
+                id="${contentId}">
+            </div>
+
+            <div class="response-footer">
+
+                <span>
+                    ${escapeHTML(modelName())}
+                </span>
+
+                <span>·</span>
+
+                <button
+                    class="response-action copy-response">
+                    Salin
+                </button>
+
+                <button
+                    class="response-action regenerate">
+                    Regenerate
+                </button>
+
+                <button
+                    class="response-action export-response">
+                    Export
+                </button>
+
+            </div>
+
+        </div>
+
+    `;
+
+    chatInner.appendChild(message);
+
+    const content =
+        message.querySelector(
+            "#" + contentId
+        );
+
+    await typewriter(
+        content,
+        text
+    );
+
+    const copyButton =
+        message.querySelector(
+            ".copy-response"
+        );
+
+    copyButton.onclick =
+        async () => {
+
+            try{
+
+                await navigator
+                    .clipboard
+                    .writeText(text);
+
+                copyButton.textContent =
+                    "Tersalin";
+
+                setTimeout(
+                    () => {
+                        copyButton.textContent =
+                            "Salin";
+                    },
+                    1200
+                );
+
+            }catch{
+
+                toast(
+                    "Tidak dapat menyalin"
+                );
+
+            }
+
+        };
+
+
+    message
+        .querySelector(".regenerate")
+        .onclick = () => {
+
+            message.remove();
+
+            if(lastPrompt){
+
+                prompt.value =
+                    lastPrompt;
+
+                autoHeight();
+
+                sendMessage();
+
+            }
+
+        };
+
+
+    message
+        .querySelector(".export-response")
+        .onclick = () => {
+
+            exportTextResponse(
+                text
+            );
+
+        };
+
+
+    chatHistory.push({
+        type:"ai",
+        text
+    });
+
+    return message;
+
+}
+
+
+/* =====================================================
+   TYPEWRITER
+===================================================== */
+
+async function typewriter(
+    element,
+    text
+){
+
+    const blocks =
+        splitResponse(text);
+
+    let current = "";
+
+    for(
+        let i = 0;
+        i < blocks.length;
+        i++
+    ){
+
+        current +=
+            blocks[i];
+
+        element.innerHTML =
+            formatResponse(current);
+
+        scrollBottom();
+
+        await wait(
+            blocks[i].length > 120
+                ? 14
+                : 24
+        );
+
+    }
+
+    element.innerHTML =
+        formatResponse(text);
+
+    scrollBottom();
+
+}
+
+
+function splitResponse(text){
+
+    return (
+        text.match(
+            /```[\s\S]*?```|[^`]+/g
+        ) || [text]
+    );
+
+}
+
+
+function wait(ms){
+
+    return new Promise(
+        resolve =>
+            setTimeout(
+                resolve,
+                ms
+            )
+    );
+
+}
+
+
+/* =====================================================
+   MARKDOWN
+===================================================== */
+
+function formatResponse(text){
+
+    const parts =
+        text.split(
+            /(```[\s\S]*?```)/g
+        );
+
+    let html = "";
+
+    for(
+        const part of parts
+    ){
+
+        if(
+            part.trim().startsWith("```")
+        ){
+
+            html +=
+                formatCode(part);
+
+        }else{
+
+            html +=
+                formatMarkdown(part);
+
+        }
+
+    }
+
+    return html;
+
+}
+
+
+/* =====================================================
+   CODE BLOCK
+===================================================== */
+
+function formatCode(block){
+
+    const match =
+        block.match(
+            /^```([^\n]*)\n?([\s\S]*?)```$/
+        );
+
+    if(!match)
+        return "";
+
+    const language =
+        match[1].trim() ||
+        "code";
+
+    const code =
+        match[2].replace(
+            /^\n/,
+            ""
+        );
+
+    const encoded =
+        encodeURIComponent(code);
+
+    const fileName =
+        getFileName(
+            language
+        );
+
+    return `
+
+        <div
+            class="code-box"
+            data-language="${escapeHTML(language)}"
+            data-code="${encoded}">
+
+            <div class="code-header">
+
+                <div class="code-dots">
+                    <span class="code-dot"></span>
+                    <span class="code-dot"></span>
+                    <span class="code-dot"></span>
+                </div>
+
+                <span class="code-language">
+                    ${escapeHTML(language)}
+                </span>
+
+                <div class="code-actions">
+
+                    <button
+                        class="code-btn"
+                        data-code="${encoded}"
+                        onclick="copyCode(this)">
+                        Salin
+                    </button>
+
+                    <button
+                        class="code-btn"
+                        data-code="${encoded}"
+                        data-language="${escapeHTML(language)}"
+                        onclick="previewCode(this)">
+                        Preview
+                    </button>
+
+                    <button
+                        class="code-btn zip"
+                        data-code="${encoded}"
+                        data-language="${escapeHTML(language)}"
+                        onclick="exportCodeZip(this)">
+                        ZIP
+                    </button>
+
+                </div>
+
+            </div>
+
+            <pre class="code"><code>${escapeHTML(code)}</code></pre>
+
+        </div>
+
+    `;
+
+}
+
+
+/* =====================================================
+   LANGUAGE → FILE
+===================================================== */
+
+function getFileName(language){
+
+    const lang =
+        String(language)
+            .toLowerCase()
+            .trim();
+
+    const map = {
+
+        html:"index.html",
+        htm:"index.html",
+
+        css:"style.css",
+
+        javascript:"script.js",
+        js:"script.js",
+
+        typescript:"script.ts",
+        ts:"script.ts",
+
+        json:"data.json",
+
+        python:"main.py",
+        py:"main.py",
+
+        php:"index.php",
+
+        java:"Main.java",
+
+        c:"main.c",
+        cpp:"main.cpp",
+
+        csharp:"Program.cs",
+        cs:"Program.cs",
+
+        xml:"index.xml",
+
+        sql:"database.sql",
+
+        bash:"script.sh",
+        shell:"script.sh",
+        sh:"script.sh",
+
+        markdown:"README.md",
+        md:"README.md",
+
+        txt:"text.txt"
+
+    };
+
+    return map[lang] ||
+        "aureon-code." +
+        (
+            lang || "txt"
+        );
+
+}
+
+
+/* =====================================================
+   MARKDOWN TEXT
+===================================================== */
+
+function formatMarkdown(text){
+
+    if(!text.trim())
+        return "";
+
+    const lines =
+        escapeHTML(text)
+            .split("\n");
+
+    let html = "";
+
+    let inList = false;
+    let listType = "";
+
+    function closeList(){
+
+        if(!inList)
+            return;
+
+        html +=
+            listType === "ol"
+                ? "</ol>"
+                : "</ul>";
+
+        inList = false;
+        listType = "";
+
+    }
+
+    for(
+        let i = 0;
+        i < lines.length;
+        i++
+    ){
+
+        const line =
+            lines[i];
+
+        if(!line.trim()){
+
+            closeList();
+            continue;
+
+        }
+
+        if(/^### /.test(line)){
+
+            closeList();
+
+            html +=
+                "<h3>" +
+                inlineMarkdown(
+                    line.substring(4)
+                ) +
+                "</h3>";
+
+            continue;
+
+        }
+
+        if(/^## /.test(line)){
+
+            closeList();
+
+            html +=
+                "<h2>" +
+                inlineMarkdown(
+                    line.substring(3)
+                ) +
+                "</h2>";
+
+            continue;
+
+        }
+
+        if(/^# /.test(line)){
+
+            closeList();
+
+            html +=
+                "<h1>" +
+                inlineMarkdown(
+                    line.substring(2)
+                ) +
+                "</h1>";
+
+            continue;
+
+        }
+
+        if(/^> /.test(line)){
+
+            closeList();
+
+            html +=
+                "<blockquote>" +
+                inlineMarkdown(
+                    line.substring(2)
+                ) +
+                "</blockquote>";
+
+            continue;
+
+        }
+
+        if(/^\|.*\|$/.test(line)){
+
+            closeList();
+
+            const table =
+                collectTable(
+                    lines,
+                    i
+                );
+
+            html += table.html;
+
+            i = table.end;
+
+            continue;
+
+        }
+
+        const unordered =
+            /^[-*+] (.+)$/
+                .exec(line);
+
+        const ordered =
+            /^\d+[.)] (.+)$/
+                .exec(line);
+
+        if(unordered){
+
+            if(
+                !inList ||
+                listType !== "ul"
+            ){
+
+                closeList();
+
+                html += "<ul>";
+
+                inList = true;
+                listType = "ul";
+
+            }
+
+            html +=
+                "<li>" +
+                inlineMarkdown(
+                    unordered[1]
+                ) +
+                "</li>";
+
+            continue;
+
+        }
+
+        if(ordered){
+
+            if(
+                !inList ||
+                listType !== "ol"
+            ){
+
+                closeList();
+
+                html += "<ol>";
+
+                inList = true;
+                listType = "ol";
+
+            }
+
+            html +=
+                "<li>" +
+                inlineMarkdown(
+                    ordered[1]
+                ) +
+                "</li>";
+
+            continue;
+
+        }
+
+        closeList();
+
+        html +=
+            "<p>" +
+            inlineMarkdown(line) +
+            "</p>";
+
+    }
+
+    closeList();
+
+    return html;
+
+}
+
+
+/* =====================================================
+   INLINE
+===================================================== */
+
+function inlineMarkdown(text){
+
+    text =
+        text.replace(
+            /\*\*(.+?)\*\*/g,
+            "<strong>$1</strong>"
+        );
+
+    text =
+        text.replace(
+            /`([^`]+)`/g,
+            '<span class="inline-code">$1</span>'
+        );
+
+    return text;
+
+}
+
+
+/* =====================================================
+   TABLE
+===================================================== */
+
+function collectTable(
+    lines,
+    start
+){
+
+    const rows = [];
+
+    let i = start;
+
+    while(
+        i < lines.length &&
+        /^\|.*\|$/.test(lines[i])
+    ){
+
+        rows.push(
+            lines[i]
+                .trim()
+                .replace(
+                    /^\||\|$/g,
+                    ""
+                )
+                .split("|")
+                .map(
+                    item => item.trim()
+                )
+        );
+
+        i++;
+
+    }
+
+    if(rows.length < 2){
+
+        return {
+
+            html:
+                "<p>" +
+                rows[0].join(" | ") +
+                "</p>",
+
+            end:start
+
+        };
+
+    }
+
+    const separator =
+        rows[1];
+
+    const valid =
+        separator.every(
+            cell =>
+                /^:?-{3,}:?$/.test(cell)
+        );
+
+    if(!valid){
+
+        return {
+
+            html:
+                "<p>" +
+                rows
+                    .map(
+                        row =>
+                            row.join(" | ")
+                    )
+                    .join("<br>") +
+                "</p>",
+
+            end:i - 1
+
+        };
+
+    }
+
+    let html =
+        '<div class="table-wrap"><table class="ai-table"><thead><tr>';
+
+    rows[0].forEach(
+        header => {
+
+            html +=
+                "<th>" +
+                inlineMarkdown(header) +
+                "</th>";
+
+        }
+    );
+
+    html +=
+        "</tr></thead><tbody>";
+
+    for(
+        let r = 2;
+        r < rows.length;
+        r++
+    ){
+
+        html += "<tr>";
+
+        rows[r].forEach(
+            cell => {
+
+                html +=
+                    "<td>" +
+                    inlineMarkdown(cell) +
+                    "</td>";
+
+            }
+        );
+
+        html += "</tr>";
+
+    }
+
+    html +=
+        "</tbody></table></div>";
+
+    return {
+        html,
+        end:i - 1
+    };
+
+}
+
+
+/* =====================================================
+   COPY CODE
+===================================================== */
+
+async function copyCode(button){
+
+    const code =
+        decodeURIComponent(
+            button.dataset.code
+        );
+
+    try{
+
+        await navigator
+            .clipboard
+            .writeText(code);
+
+        button.textContent =
+            "Tersalin";
+
+        button.classList.add(
+            "success"
+        );
+
+        setTimeout(
+            () => {
+
+                button.textContent =
+                    "Salin";
+
+                button.classList.remove(
+                    "success"
+                );
+
+            },
+            1200
+        );
+
+    }catch{
+
+        toast(
+            "Tidak dapat menyalin kode"
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   PREVIEW
+===================================================== */
+
+function previewCode(button){
+
+    const code =
+        decodeURIComponent(
+            button.dataset.code
+        );
+
+    const language =
+        button.dataset.language
+            .toLowerCase();
+
+    const win =
+        window.open(
+            "",
+            "_blank"
+        );
+
+    if(!win){
+
+        toast(
+            "Preview diblokir browser"
+        );
+
+        return;
+
+    }
+
+    if(
+        language === "html" ||
+        language === "htm"
+    ){
+
+        win.document.open();
+
+        win.document.write(code);
+
+        win.document.close();
+
+        return;
+
+    }
+
+    win.document.write(`
+
+        <!DOCTYPE html>
+
+        <html>
+
+        <head>
+
+            <meta charset="UTF-8">
+
+            <title>AureonAI Preview</title>
+
+            <style>
+
+                body{
+                    margin:0;
+                    padding:30px;
+                    background:#080b12;
+                    color:#f5f7ff;
+                    font-family:Arial,sans-serif;
+                }
+
+                pre{
+                    padding:20px;
+                    border-radius:12px;
+                    background:#101725;
+                    overflow:auto;
+                    white-space:pre-wrap;
+                }
+
+            </style>
+
+        </head>
+
+        <body>
+
+            <h2>AureonAI Preview</h2>
+
+            <pre></pre>
+
+        </body>
+
+        </html>
+
+    `);
+
+    win.document
+        .querySelector("pre")
+        .textContent =
+        code;
+
+    win.document.close();
+
+}
+
+
+/* =====================================================
+   EXPORT ONE CODE → ZIP
+===================================================== */
+
+async function exportCodeZip(button){
+
+    if(
+        typeof JSZip === "undefined"
+    ){
+
+        toast(
+            "Library ZIP belum tersedia"
+        );
+
+        return;
+
+    }
+
+    const code =
+        decodeURIComponent(
+            button.dataset.code
+        );
+
+    const language =
+        button.dataset.language;
+
+    const fileName =
+        getFileName(language);
+
+    const zip =
+        new JSZip();
+
+    zip.file(
+        fileName,
+        code
+    );
+
+    zip.file(
+        "README.txt",
+        [
+            "AureonAI Pro",
+            "",
+            "Generated code",
+            "Model: " + modelName(),
+            "Mode: " + behavior,
+            "File: " + fileName
+        ].join("\n")
+    );
+
+    button.textContent =
+        "Membuat...";
+
+    try{
+
+        const blob =
+            await zip.generateAsync({
+                type:"blob"
+            });
+
+        downloadBlob(
+            blob,
+            "aureonai-" +
+            fileName
+                .replace(/\.[^.]+$/, "") +
+            ".zip"
+        );
+
+        button.textContent =
+            "Berhasil";
+
+        button.classList.add(
+            "success"
+        );
+
+        setTimeout(
+            () => {
+
+                button.textContent =
+                    "ZIP";
+
+                button.classList.remove(
+                    "success"
+                );
+
+            },
+            1500
+        );
+
+    }catch(error){
+
+        console.error(error);
+
+        button.textContent =
+            "ZIP";
+
+        toast(
+            "Gagal membuat ZIP"
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   EXPORT ALL CODE BLOCKS
+===================================================== */
+
+document
+    .getElementById("exportAll")
+    .onclick =
+    exportAllCode;
+
+
+async function exportAllCode(){
+
+    if(
+        typeof JSZip === "undefined"
+    ){
+
+        toast(
+            "Library ZIP belum tersedia"
+        );
+
+        return;
+
+    }
+
+    const blocks =
+        document.querySelectorAll(
+            ".code-box"
+        );
+
+    if(!blocks.length){
+
+        toast(
+            "Belum ada kode untuk diexport"
+        );
+
+        closeSidebar();
+
+        return;
+
+    }
+
+    const zip =
+        new JSZip();
+
+    let count = 0;
+
+    blocks.forEach(
+        (block,index) => {
+
+            const code =
+                decodeURIComponent(
+                    block.dataset.code
+                );
+
+            const language =
+                block.dataset.language;
+
+            let fileName =
+                getFileName(language);
+
+            if(
+                index > 0 ||
+                zip.file(fileName)
+            ){
+
+                const parts =
+                    fileName.split(".");
+
+                const ext =
+                    parts.pop();
+
+                const base =
+                    parts.join(".");
+
+                fileName =
+                    base +
+                    "-" +
+                    (index + 1) +
+                    "." +
+                    ext;
+
+            }
+
+            zip.file(
+                fileName,
+                code
+            );
+
+            count++;
+
+        }
+    );
+
+    zip.file(
+        "README.txt",
+        [
+            "AureonAI Pro",
+            "",
+            "Export semua kode dari percakapan.",
+            "",
+            "Model: " + modelName(),
+            "Mode: " + behavior,
+            "Jumlah file: " + count
+        ].join("\n")
+    );
+
+    closeSidebar();
+
+    toast(
+        "Membuat ZIP..."
+    );
+
+    try{
+
+        const blob =
+            await zip.generateAsync({
+                type:"blob"
+            });
+
+        downloadBlob(
+            blob,
+            "aureonai-project.zip"
+        );
+
+        toast(
+            count +
+            " file berhasil diexport"
+        );
+
+    }catch(error){
+
+        console.error(error);
+
+        toast(
+            "Gagal membuat ZIP"
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   EXPORT RESPONSE TXT
+===================================================== */
+
+function exportTextResponse(text){
+
+    const blob =
+        new Blob(
+            [text],
+            {
+                type:
+                    "text/plain;charset=utf-8"
+            }
+        );
+
+    downloadBlob(
+        blob,
+        "aureonai-response.txt"
+    );
+
+    toast(
+        "Response berhasil diexport"
+    );
+
+}
+
+
+/* =====================================================
+   DOWNLOAD
+===================================================== */
+
+function downloadBlob(
+    blob,
+    fileName
+){
+
+    const url =
+        URL.createObjectURL(blob);
+
+    const link =
+        document.createElement("a");
+
+    link.href = url;
+    link.download = fileName;
+
+    document.body.appendChild(link);
+
+    link.click();
+
+    link.remove();
+
+    setTimeout(
+        () => {
+            URL.revokeObjectURL(url);
+        },
+        1000
+    );
+
+}
+
+
+/* =====================================================
+   ESCAPE
+===================================================== */
+
+function escapeHTML(value){
+
+    return String(value)
+
+        .replace(
+            /&/g,
+            "&amp;"
+        )
+
+        .replace(
+            /</g,
+            "&lt;"
+        )
+
+        .replace(
+            />/g,
+            "&gt;"
+        )
+
+        .replace(
+            /"/g,
+            "&quot;"
+        )
+
+        .replace(
+            /'/g,
+            "&#039;"
+        );
+
+}
+
+
+/* =====================================================
+   SCROLL
+===================================================== */
+
+function scrollBottom(){
+
+    requestAnimationFrame(
+        () => {
+
+            chat.scrollTop =
+                chat.scrollHeight;
+
+        }
+    );
+
+}
+
+
+/* =====================================================
+   TOAST
+===================================================== */
+
+function toast(text){
+
+    const element =
+        document.getElementById(
+            "toast"
+        );
+
+    element.textContent =
+        text;
+
+    element.classList.add(
+        "show"
+    );
+
+    clearTimeout(
+        element._timer
+    );
+
+    element._timer =
+        setTimeout(
+            () => {
+
+                element.classList.remove(
+                    "show"
+                );
+
+            },
+            1700
+        );
+
+}
+
+</script>
+
+</body>
+</html>

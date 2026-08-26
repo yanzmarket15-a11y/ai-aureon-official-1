@@ -1,0 +1,3344 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="theme-color" content="#05050a">
+<meta name="description" content="AureonAI — Intelligence Workspace">
+<title>AureonAI — Intelligence, Refined.</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+:root{
+  --bg:#030409;
+  --bg2:#070912;
+  --panel:#090c15;
+  --panel2:#0d111c;
+  --text:#f7f8ff;
+  --muted:#858ca0;
+  --muted2:#596174;
+  --line:rgba(255,255,255,.075);
+  --line2:rgba(255,255,255,.13);
+  --purple:#7c68ff;
+  --purple2:#a18cff;
+  --blue:#4d7cff;
+  --cyan:#55d5ff;
+  --green:#55e0a6;
+  --pink:#d56cff;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  min-height:100vh;
+  overflow-x:hidden;
+  color:var(--text);
+  background:
+    radial-gradient(
+      circle at 50% -10%,
+      rgba(124,104,255,.20),
+      transparent 34%
+    ),
+    radial-gradient(
+      circle at 100% 45%,
+      rgba(77,124,255,.07),
+      transparent 30%
+    ),
+    var(--bg);
+  font-family:
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+}
+
+/* =========================
+   BACKGROUND
+========================= */
+
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-10;
+  pointer-events:none;
+  opacity:.42;
+  background-image:
+    linear-gradient(
+      rgba(255,255,255,.025) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255,255,255,.025) 1px,
+      transparent 1px
+    );
+  background-size:65px 65px;
+  mask-image:
+    linear-gradient(
+      to bottom,
+      black,
+      transparent 90%
+    );
+  animation:gridMove 18s linear infinite;
+}
+
+body:after{
+  content:"";
+  position:fixed;
+  z-index:-9;
+  width:500px;
+  height:500px;
+  left:var(--mx,50%);
+  top:var(--my,20%);
+  transform:translate(-50%,-50%);
+  pointer-events:none;
+  border-radius:50%;
+  background:
+    radial-gradient(
+      circle,
+      rgba(124,104,255,.11),
+      transparent 68%
+    );
+  filter:blur(25px);
+  transition:
+    left .6s ease,
+    top .6s ease;
+}
+
+@keyframes gridMove{
+  to{
+    background-position:65px 65px,65px 65px;
+  }
+}
+
+a{
+  color:inherit;
+  text-decoration:none;
+}
+
+button{
+  border:0;
+  font:inherit;
+  cursor:pointer;
+}
+
+/* PARTICLES */
+
+.particles{
+  position:fixed;
+  inset:0;
+  z-index:-7;
+  pointer-events:none;
+  overflow:hidden;
+}
+
+.particle{
+  position:absolute;
+  width:2px;
+  height:2px;
+  border-radius:50%;
+  background:#aaa1ff;
+  box-shadow:
+    0 0 8px rgba(161,140,255,.8);
+  animation:
+    particleFloat
+    linear infinite;
+}
+
+@keyframes particleFloat{
+  from{
+    transform:translateY(110vh);
+    opacity:0;
+  }
+  10%{
+    opacity:.8;
+  }
+  90%{
+    opacity:.8;
+  }
+  to{
+    transform:translateY(-10vh);
+    opacity:0;
+  }
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.nav{
+  position:fixed;
+  z-index:1000;
+  top:0;
+  left:0;
+  right:0;
+  height:74px;
+
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+
+  padding:0 5vw;
+
+  border-bottom:1px solid var(--line);
+
+  background:rgba(3,4,9,.62);
+
+  backdrop-filter:blur(24px);
+  -webkit-backdrop-filter:blur(24px);
+
+  transition:.35s;
+}
+
+.nav.scrolled{
+  background:rgba(5,6,12,.91);
+  border-color:var(--line2);
+  box-shadow:
+    0 15px 60px rgba(0,0,0,.35);
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:11px;
+}
+
+.logo{
+  position:relative;
+  width:40px;
+  height:40px;
+
+  display:grid;
+  place-items:center;
+
+  overflow:hidden;
+
+  border-radius:12px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #806cff,
+      #467bff,
+      #a05cff
+    );
+
+  box-shadow:
+    0 0 35px rgba(110,90,255,.28);
+
+  animation:
+    logoFloat
+    4s ease-in-out infinite;
+}
+
+.logo:before{
+  content:"";
+  position:absolute;
+  width:20px;
+  height:20px;
+  border:1.5px solid white;
+  border-radius:50%;
+  opacity:.9;
+}
+
+.logo:after{
+  content:"";
+  position:absolute;
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:white;
+  box-shadow:
+    0 0 12px white,
+    0 0 25px white;
+}
+
+@keyframes logoFloat{
+  50%{
+    transform:
+      translateY(-3px)
+      rotate(3deg);
+  }
+}
+
+.brand-text b{
+  display:block;
+  font-size:13px;
+  letter-spacing:-.3px;
+}
+
+.brand-text small{
+  display:block;
+  margin-top:3px;
+  color:#616a7e;
+  font-size:7px;
+  letter-spacing:.6px;
+}
+
+.nav-center{
+  display:flex;
+  gap:28px;
+}
+
+.nav-center a{
+  position:relative;
+  color:#7d879b;
+  font-size:9px;
+  transition:.25s;
+}
+
+.nav-center a:after{
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:-9px;
+  height:1px;
+  transform:scaleX(0);
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      var(--purple),
+      transparent
+    );
+  transition:.3s;
+}
+
+.nav-center a:hover{
+  color:white;
+}
+
+.nav-center a:hover:after{
+  transform:scaleX(1);
+}
+
+.nav-right{
+  display:flex;
+  align-items:center;
+  gap:13px;
+}
+
+.owner-mini{
+  color:#5b6478;
+  font-size:7px;
+  letter-spacing:1px;
+}
+
+.nav-button{
+  padding:10px 15px;
+  border:1px solid var(--line2);
+  border-radius:10px;
+  background:#0c111b;
+  color:#e8eaf2;
+  font-size:9px;
+  transition:.3s;
+}
+
+.nav-button:hover{
+  transform:translateY(-2px);
+  border-color:rgba(124,104,255,.5);
+  box-shadow:
+    0 10px 35px rgba(100,80,255,.18);
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+  min-height:100vh;
+  position:relative;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  overflow:hidden;
+  text-align:center;
+
+  padding:
+    140px
+    20px
+    130px;
+}
+
+.hero-grid{
+  position:absolute;
+  inset:-100px;
+  opacity:.45;
+
+  background-image:
+    linear-gradient(
+      rgba(255,255,255,.035) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255,255,255,.035) 1px,
+      transparent 1px
+    );
+
+  background-size:70px 70px;
+
+  mask-image:
+    radial-gradient(
+      ellipse at center,
+      black,
+      transparent 72%
+    );
+
+  animation:
+    heroGrid 12s linear infinite;
+}
+
+@keyframes heroGrid{
+  to{
+    transform:
+      translate3d(70px,70px,0);
+  }
+}
+
+.hero-orb{
+  position:absolute;
+  width:650px;
+  height:650px;
+  border-radius:50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(124,104,255,.19),
+      rgba(77,124,255,.07) 35%,
+      transparent 70%
+    );
+
+  filter:blur(14px);
+
+  animation:
+    orbMove
+    7s ease-in-out infinite;
+}
+
+@keyframes orbMove{
+  0%,100%{
+    transform:scale(1);
+    opacity:.65;
+  }
+
+  50%{
+    transform:
+      translateY(-30px)
+      scale(1.12);
+    opacity:1;
+  }
+}
+
+.ring{
+  position:absolute;
+  border:1px solid rgba(124,104,255,.13);
+  border-radius:50%;
+}
+
+.ring.one{
+  width:430px;
+  height:430px;
+  animation:spin 24s linear infinite;
+}
+
+.ring.two{
+  width:720px;
+  height:720px;
+  border-color:rgba(77,124,255,.06);
+  animation:spinReverse 34s linear infinite;
+}
+
+.ring.three{
+  width:920px;
+  height:920px;
+  border-color:rgba(213,108,255,.035);
+  animation:spin 45s linear infinite;
+}
+
+@keyframes spin{
+  to{
+    transform:rotate(360deg);
+  }
+}
+
+@keyframes spinReverse{
+  to{
+    transform:rotate(-360deg);
+  }
+}
+
+.hero-content{
+  position:relative;
+  z-index:4;
+  max-width:950px;
+
+  animation:
+    heroEnter
+    1.1s
+    cubic-bezier(.16,1,.3,1)
+    both;
+}
+
+@keyframes heroEnter{
+  from{
+    opacity:0;
+    transform:
+      translateY(45px)
+      scale(.96);
+    filter:blur(12px);
+  }
+
+  to{
+    opacity:1;
+    transform:none;
+    filter:blur(0);
+  }
+}
+
+/* STATUS */
+
+.status{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+
+  padding:9px 14px;
+
+  border:1px solid var(--line2);
+  border-radius:30px;
+
+  background:
+    rgba(255,255,255,.025);
+
+  color:#9098aa;
+
+  font-size:8px;
+  letter-spacing:1px;
+
+  box-shadow:
+    0 0 35px rgba(100,80,255,.07);
+
+  animation:
+    statusGlow
+    3s ease-in-out infinite;
+}
+
+.status i{
+  width:6px;
+  height:6px;
+  border-radius:50%;
+
+  background:var(--green);
+
+  box-shadow:
+    0 0 9px var(--green),
+    0 0 22px rgba(85,224,166,.5);
+
+  animation:
+    online
+    1.8s ease-in-out infinite;
+}
+
+@keyframes online{
+  50%{
+    transform:scale(1.35);
+    opacity:.55;
+  }
+}
+
+@keyframes statusGlow{
+  50%{
+    border-color:
+      rgba(124,104,255,.38);
+    box-shadow:
+      0 0 35px
+      rgba(100,80,255,.12);
+  }
+}
+
+/* HERO TITLE */
+
+.hero h1{
+  margin-top:25px;
+
+  font-size:
+    clamp(
+      62px,
+      11vw,
+      125px
+    );
+
+  line-height:.82;
+
+  letter-spacing:-9px;
+
+  font-weight:900;
+}
+
+.hero h1 .line{
+  display:block;
+}
+
+.gradient{
+  color:transparent;
+
+  background:
+    linear-gradient(
+      100deg,
+      #fff,
+      #9c8cff,
+      #5e83ff,
+      #e2dfff,
+      #fff
+    );
+
+  background-size:400% auto;
+
+  -webkit-background-clip:text;
+  background-clip:text;
+
+  animation:
+    gradientText
+    5s
+    ease-in-out
+    infinite;
+}
+
+@keyframes gradientText{
+  0%,100%{
+    background-position:0% center;
+  }
+
+  50%{
+    background-position:100% center;
+  }
+}
+
+/* TYPEWRITER */
+
+.type-row{
+  margin-top:28px;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:8px;
+
+  color:#929aad;
+  font-size:11px;
+}
+
+.type-prefix{
+  color:#626b7f;
+}
+
+.type-text{
+  min-width:230px;
+  text-align:left;
+  color:#a99eff;
+}
+
+.cursor{
+  display:inline-block;
+  width:1px;
+  height:13px;
+  margin-left:2px;
+  vertical-align:-2px;
+  background:#a99eff;
+  animation:blink .8s infinite;
+}
+
+@keyframes blink{
+  50%{
+    opacity:0;
+  }
+}
+
+.hero-description{
+  max-width:720px;
+  margin:20px auto 0;
+
+  color:var(--muted);
+
+  font-size:12px;
+  line-height:1.9;
+}
+
+.hero-actions{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:31px;
+}
+
+.primary,
+.secondary{
+  position:relative;
+
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+
+  min-width:145px;
+
+  padding:14px 20px;
+
+  border-radius:11px;
+
+  font-size:9px;
+
+  transition:.35s;
+}
+
+.primary{
+  overflow:hidden;
+
+  color:white;
+
+  background:
+    linear-gradient(
+      110deg,
+      #7462ff,
+      #4b7cff,
+      #9b5cff,
+      #7462ff
+    );
+
+  background-size:300% 100%;
+
+  box-shadow:
+    0 15px 50px rgba(90,70,255,.25);
+
+  animation:
+    buttonGradient
+    5s ease infinite;
+}
+
+.primary:after{
+  content:"";
+  position:absolute;
+  top:-50%;
+  left:-80px;
+  width:50px;
+  height:200%;
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255,255,255,.5),
+      transparent
+    );
+  transform:rotate(20deg);
+  animation:
+    shine
+    3.8s
+    ease-in-out
+    infinite;
+}
+
+@keyframes shine{
+  0%,50%{
+    left:-80px;
+  }
+  75%{
+    left:130%;
+  }
+}
+
+@keyframes buttonGradient{
+  50%{
+    background-position:100% center;
+  }
+}
+
+.primary:hover{
+  transform:
+    translateY(-4px)
+    scale(1.02);
+  box-shadow:
+    0 25px 70px rgba(90,70,255,.4);
+}
+
+.secondary{
+  color:#aab1c0;
+  border:1px solid var(--line2);
+  background:#0a0f18;
+}
+
+.secondary:hover{
+  color:white;
+  border-color:
+    rgba(124,104,255,.4);
+  background:#101621;
+  transform:translateY(-4px);
+}
+
+/* =========================
+   LIVE MARQUEE
+========================= */
+
+.marquee{
+  position:relative;
+  overflow:hidden;
+
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+
+  background:
+    rgba(8,10,17,.6);
+}
+
+.marquee-track{
+  width:max-content;
+
+  display:flex;
+  gap:45px;
+
+  padding:14px 0;
+
+  animation:
+    marquee 24s
+    linear infinite;
+}
+
+.marquee span{
+  color:#626c80;
+  font-size:7px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+.marquee .dot{
+  color:#786aff;
+}
+
+@keyframes marquee{
+  to{
+    transform:translateX(-50%);
+  }
+}
+
+/* =========================
+   OWNER
+========================= */
+
+.owner-wrap{
+  position:relative;
+  z-index:10;
+
+  max-width:1050px;
+
+  margin:-38px auto 0;
+
+  padding:0 20px;
+}
+
+.owner-card{
+  position:relative;
+  overflow:hidden;
+
+  min-height:78px;
+
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+
+  padding:18px 22px;
+
+  border:1px solid var(--line2);
+  border-radius:18px;
+
+  background:
+    linear-gradient(
+      120deg,
+      rgba(13,17,28,.94),
+      rgba(7,10,17,.87)
+    );
+
+  backdrop-filter:blur(25px);
+
+  box-shadow:
+    0 30px 90px rgba(0,0,0,.28);
+
+  animation:
+    ownerFloat
+    5s ease-in-out infinite;
+}
+
+.owner-card:before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:-30%;
+  width:30%;
+  height:1px;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      #9b8cff,
+      transparent
+    );
+
+  animation:
+    ownerScan
+    4s linear infinite;
+}
+
+@keyframes ownerScan{
+  to{
+    left:130%;
+  }
+}
+
+@keyframes ownerFloat{
+  50%{
+    transform:translateY(-4px);
+  }
+}
+
+.owner-left{
+  display:flex;
+  align-items:center;
+  gap:13px;
+}
+
+.owner-mark{
+  width:39px;
+  height:39px;
+
+  display:grid;
+  place-items:center;
+
+  border:1px solid rgba(124,104,255,.25);
+  border-radius:11px;
+
+  background:rgba(124,104,255,.08);
+
+  color:#aaa0ff;
+  font-size:10px;
+  font-weight:800;
+}
+
+.owner-label{
+  color:#596477;
+  font-size:7px;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+}
+
+.owner-name{
+  margin-top:4px;
+  font-size:11px;
+  font-weight:700;
+}
+
+.owner-desc{
+  color:#626d80;
+  font-size:8px;
+}
+
+/* =========================
+   SECTION
+========================= */
+
+.section{
+  position:relative;
+  padding:
+    125px
+    6vw;
+}
+
+.section-title{
+  max-width:750px;
+  margin:auto;
+  text-align:center;
+}
+
+.eyebrow{
+  margin-bottom:13px;
+
+  color:#8376f0;
+
+  font-size:8px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+}
+
+.section-title h2{
+  font-size:
+    clamp(
+      32px,
+      4.5vw,
+      54px
+    );
+
+  line-height:1;
+
+  letter-spacing:-3px;
+}
+
+.section-title p{
+  margin-top:16px;
+
+  color:var(--muted);
+
+  font-size:11px;
+  line-height:1.9;
+}
+
+/* =========================
+   REVEAL
+========================= */
+
+.reveal{
+  opacity:0;
+  transform:
+    translateY(35px)
+    scale(.98);
+  filter:blur(8px);
+
+  transition:
+    opacity .9s cubic-bezier(.16,1,.3,1),
+    transform .9s cubic-bezier(.16,1,.3,1),
+    filter .9s cubic-bezier(.16,1,.3,1);
+}
+
+.reveal.show{
+  opacity:1;
+  transform:none;
+  filter:blur(0);
+}
+
+/* =========================
+   USE CARDS
+========================= */
+
+.use-grid{
+  max-width:1080px;
+
+  margin:
+    55px
+    auto
+    0;
+
+  display:grid;
+  grid-template-columns:
+    repeat(3,1fr);
+
+  gap:10px;
+}
+
+.use-card{
+  position:relative;
+  overflow:hidden;
+
+  min-height:215px;
+
+  padding:26px;
+
+  border:1px solid var(--line);
+  border-radius:20px;
+
+  background:
+    linear-gradient(
+      145deg,
+      #0b1019,
+      #080b12
+    );
+
+  transition:
+    transform .4s,
+    border-color .4s,
+    box-shadow .4s;
+}
+
+.use-card:before{
+  content:"";
+  position:absolute;
+
+  width:220px;
+  height:220px;
+
+  right:-130px;
+  bottom:-130px;
+
+  border-radius:50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(124,104,255,.20),
+      transparent 70%
+    );
+
+  transition:.6s;
+}
+
+.use-card:after{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:1px;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(124,104,255,.6),
+      transparent
+    );
+
+  transform:translateX(-100%);
+  transition:.5s;
+}
+
+.use-card:hover{
+  transform:
+    translateY(-8px)
+    perspective(900px)
+    rotateX(2deg);
+
+  border-color:
+    rgba(124,104,255,.32);
+
+  box-shadow:
+    0 30px 70px rgba(0,0,0,.27);
+}
+
+.use-card:hover:before{
+  transform:scale(1.5);
+}
+
+.use-card:hover:after{
+  transform:translateX(100%);
+}
+
+.use-number{
+  color:#665bc2;
+  font-size:7px;
+  letter-spacing:1.7px;
+}
+
+.use-card h3{
+  margin-top:29px;
+  font-size:14px;
+}
+
+.use-card p{
+  margin-top:10px;
+  color:#687286;
+  font-size:9px;
+  line-height:1.8;
+}
+
+/* =========================
+   AI TERMINAL
+========================= */
+
+.ai-terminal{
+  max-width:1080px;
+  margin:45px auto 0;
+
+  overflow:hidden;
+
+  border:1px solid var(--line2);
+  border-radius:20px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(14,18,29,.96),
+      rgba(7,10,16,.96)
+    );
+
+  box-shadow:
+    0 30px 100px rgba(0,0,0,.28);
+}
+
+.terminal-head{
+  height:44px;
+
+  display:flex;
+  align-items:center;
+  gap:7px;
+
+  padding:0 16px;
+
+  border-bottom:1px solid var(--line);
+
+  background:rgba(255,255,255,.02);
+}
+
+.term-dot{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#596274;
+}
+
+.terminal-title{
+  margin-left:7px;
+  color:#626c7f;
+  font-size:8px;
+  letter-spacing:1px;
+}
+
+.terminal-body{
+  padding:25px;
+}
+
+.terminal-line{
+  display:flex;
+  gap:10px;
+  margin-bottom:13px;
+
+  color:#717b8f;
+
+  font-family:
+    ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+
+  font-size:9px;
+  line-height:1.8;
+}
+
+.terminal-line .prompt{
+  color:#8275ff;
+}
+
+.terminal-line.answer{
+  color:#b2b8c8;
+}
+
+.ai-cursor{
+  display:inline-block;
+  width:6px;
+  height:11px;
+  background:#8173ff;
+  margin-left:3px;
+  animation:blink .8s infinite;
+}
+
+/* =========================
+   CAPABILITIES
+========================= */
+
+.capability{
+  max-width:1080px;
+  margin:55px auto 0;
+
+  display:grid;
+  grid-template-columns:1fr 1fr;
+
+  gap:10px;
+}
+
+.cap-card{
+  min-height:285px;
+
+  padding:30px;
+
+  border:1px solid var(--line);
+  border-radius:20px;
+
+  background:
+    linear-gradient(
+      145deg,
+      #0b1018,
+      #080c13
+    );
+
+  transition:.4s;
+}
+
+.cap-card:hover{
+  transform:translateY(-6px);
+  border-color:
+    rgba(124,104,255,.28);
+  box-shadow:
+    0 25px 65px rgba(0,0,0,.23);
+}
+
+.cap-head{
+  display:flex;
+  justify-content:space-between;
+}
+
+.cap-icon{
+  width:41px;
+  height:41px;
+
+  display:grid;
+  place-items:center;
+
+  border:1px solid rgba(124,104,255,.22);
+  border-radius:11px;
+
+  background:rgba(124,104,255,.08);
+
+  color:#aaa0ff;
+
+  font-size:9px;
+  font-weight:800;
+}
+
+.cap-card h3{
+  margin-top:23px;
+  font-size:19px;
+  letter-spacing:-.7px;
+}
+
+.cap-card>p{
+  margin-top:10px;
+  color:#687286;
+  font-size:10px;
+  line-height:1.8;
+}
+
+.cap-list{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:7px;
+  margin-top:23px;
+}
+
+.cap-list div{
+  padding:11px;
+
+  border:1px solid var(--line);
+  border-radius:9px;
+
+  background:#0d131d;
+
+  color:#7c8799;
+  font-size:8px;
+
+  transition:.25s;
+}
+
+.cap-list div:hover{
+  color:#d4d8e3;
+  border-color:
+    rgba(124,104,255,.28);
+  transform:translateY(-2px);
+}
+
+/* =========================
+   MODELS
+========================= */
+
+.models{
+  max-width:1080px;
+  margin:55px auto 0;
+
+  display:grid;
+  grid-template-columns:
+    repeat(4,1fr);
+
+  gap:10px;
+}
+
+.model{
+  position:relative;
+  overflow:hidden;
+
+  min-height:260px;
+
+  padding:24px;
+
+  border:1px solid var(--line);
+  border-radius:19px;
+
+  background:#0a0f17;
+
+  transition:.4s;
+}
+
+.model:after{
+  content:"";
+  position:absolute;
+
+  width:190px;
+  height:190px;
+
+  right:-110px;
+  top:-110px;
+
+  border-radius:50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(124,104,255,.20),
+      transparent 70%
+    );
+
+  transition:.6s;
+}
+
+.model:hover{
+  transform:
+    translateY(-9px)
+    scale(1.015);
+
+  border-color:
+    rgba(124,104,255,.32);
+
+  box-shadow:
+    0 30px 75px rgba(0,0,0,.28);
+}
+
+.model:hover:after{
+  transform:scale(1.5);
+}
+
+.model-icon{
+  width:41px;
+  height:41px;
+
+  display:grid;
+  place-items:center;
+
+  border:1px solid var(--line2);
+  border-radius:11px;
+
+  background:#121823;
+
+  color:#b3abff;
+
+  font-size:10px;
+  font-weight:800;
+}
+
+.model h3{
+  margin-top:25px;
+  font-size:13px;
+}
+
+.model p{
+  margin-top:9px;
+  color:#687286;
+  font-size:9px;
+  line-height:1.8;
+}
+
+.model-tag{
+  display:inline-block;
+
+  margin-top:17px;
+
+  padding:5px 8px;
+
+  border:1px solid var(--line);
+  border-radius:6px;
+
+  color:#626d80;
+  background:#0d131d;
+
+  font-size:6px;
+  letter-spacing:.7px;
+}
+
+/* =========================
+   STATS
+========================= */
+
+.feature-strip{
+  max-width:1080px;
+  margin:45px auto 0;
+
+  display:grid;
+  grid-template-columns:
+    repeat(4,1fr);
+
+  border:1px solid var(--line);
+  border-radius:18px;
+
+  background:
+    rgba(10,14,22,.72);
+
+  overflow:hidden;
+}
+
+.feature{
+  position:relative;
+  text-align:center;
+  padding:23px 10px;
+}
+
+.feature:not(:last-child):after{
+  content:"";
+  position:absolute;
+  right:0;
+  top:25%;
+  width:1px;
+  height:50%;
+  background:var(--line);
+}
+
+.feature strong{
+  display:block;
+
+  font-size:22px;
+
+  color:transparent;
+
+  background:
+    linear-gradient(
+      120deg,
+      #fff,
+      #9186ff,
+      #58caff
+    );
+
+  -webkit-background-clip:text;
+  background-clip:text;
+}
+
+.feature span{
+  display:block;
+  margin-top:5px;
+  color:#5f697b;
+  font-size:7px;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+
+/* =========================
+   WORKFLOW
+========================= */
+
+.workflow{
+  max-width:1080px;
+  margin:55px auto 0;
+
+  display:grid;
+  grid-template-columns:
+    repeat(4,1fr);
+
+  gap:10px;
+}
+
+.step{
+  position:relative;
+  overflow:hidden;
+
+  min-height:195px;
+
+  padding:25px;
+
+  border:1px solid var(--line);
+  border-radius:17px;
+
+  background:#090e16;
+
+  transition:.35s;
+}
+
+.step:before{
+  content:"";
+  position:absolute;
+
+  top:0;
+  left:0;
+
+  width:100%;
+  height:1px;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      var(--purple),
+      transparent
+    );
+
+  transform:translateX(-100%);
+
+  animation:
+    scan 4s linear infinite;
+}
+
+@keyframes scan{
+  to{
+    transform:translateX(100%);
+  }
+}
+
+.step:hover{
+  transform:translateY(-7px);
+  border-color:
+    rgba(124,104,255,.27);
+}
+
+.step-num{
+  color:#7567ff;
+  font-size:8px;
+  letter-spacing:1px;
+}
+
+.step h3{
+  margin-top:26px;
+  font-size:12px;
+}
+
+.step p{
+  margin-top:9px;
+  color:#687286;
+  font-size:9px;
+  line-height:1.75;
+}
+
+/* =========================
+   FINAL CTA
+========================= */
+
+.final{
+  padding:
+    135px
+    20px;
+}
+
+.final-box{
+  position:relative;
+  overflow:hidden;
+
+  max-width:950px;
+
+  margin:auto;
+
+  padding:
+    85px
+    30px;
+
+  text-align:center;
+
+  border:1px solid var(--line2);
+  border-radius:28px;
+
+  background:
+    radial-gradient(
+      circle at 50% 0,
+      rgba(124,104,255,.19),
+      transparent 55%
+    ),
+    #090e16;
+
+  box-shadow:
+    0 45px 110px rgba(0,0,0,.3);
+}
+
+.final-box:after{
+  content:"";
+  position:absolute;
+  inset:0;
+
+  background:
+    linear-gradient(
+      120deg,
+      transparent 35%,
+      rgba(255,255,255,.04),
+      transparent 65%
+    );
+
+  transform:translateX(-100%);
+
+  animation:
+    finalScan
+    6s
+    linear
+    infinite;
+}
+
+@keyframes finalScan{
+  to{
+    transform:translateX(100%);
+  }
+}
+
+.final-box h2{
+  position:relative;
+  z-index:2;
+
+  font-size:
+    clamp(
+      35px,
+      5vw,
+      62px
+    );
+
+  line-height:.98;
+
+  letter-spacing:-3.7px;
+}
+
+.final-box p{
+  position:relative;
+  z-index:2;
+
+  max-width:570px;
+
+  margin:18px auto 0;
+
+  color:#717b8e;
+
+  font-size:10px;
+  line-height:1.85;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+  padding:
+    55px
+    6vw
+    35px;
+
+  border-top:1px solid var(--line);
+}
+
+.footer-inner{
+  max-width:1080px;
+  margin:auto;
+
+  display:flex;
+  justify-content:space-between;
+  gap:30px;
+}
+
+.footer-brand{
+  display:flex;
+  align-items:center;
+  gap:9px;
+}
+
+.footer-brand .logo{
+  width:31px;
+  height:31px;
+  border-radius:9px;
+}
+
+.footer-brand .logo:before{
+  width:16px;
+  height:16px;
+}
+
+.footer-brand b{
+  font-size:12px;
+}
+
+.footer-text{
+  margin-top:10px;
+  color:#555f72;
+  font-size:8px;
+}
+
+.footer-owner{
+  text-align:right;
+  color:#596477;
+  font-size:8px;
+  line-height:1.8;
+}
+
+.footer-owner strong{
+  color:#a2a9b8;
+  font-size:10px;
+}
+
+.footer-bottom{
+  max-width:1080px;
+  margin:35px auto 0;
+  padding-top:18px;
+
+  border-top:1px solid var(--line);
+
+  display:flex;
+  justify-content:space-between;
+
+  color:#4f596a;
+  font-size:7px;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:950px){
+
+  .nav-center,
+  .owner-mini{
+    display:none;
+  }
+
+  .models{
+    grid-template-columns:1fr 1fr;
+  }
+
+  .use-grid{
+    grid-template-columns:1fr 1fr;
+  }
+
+  .workflow{
+    grid-template-columns:1fr 1fr;
+  }
+}
+
+@media(max-width:650px){
+
+  .nav{
+    padding:0 15px;
+  }
+
+  .nav-button{
+    padding:9px 12px;
+  }
+
+  .hero{
+    padding:
+      120px
+      17px
+      105px;
+  }
+
+  .hero h1{
+    font-size:59px;
+    letter-spacing:-5px;
+  }
+
+  .type-row{
+    font-size:9px;
+  }
+
+  .type-text{
+    min-width:190px;
+  }
+
+  .hero-description{
+    font-size:10px;
+  }
+
+  .hero-orb{
+    width:420px;
+    height:420px;
+  }
+
+  .ring.one{
+    width:300px;
+    height:300px;
+  }
+
+  .ring.two{
+    width:500px;
+    height:500px;
+  }
+
+  .ring.three{
+    width:650px;
+    height:650px;
+  }
+
+  .owner-wrap{
+    margin-top:-25px;
+  }
+
+  .owner-card{
+    flex-direction:column;
+    align-items:flex-start;
+  }
+
+  .owner-desc{
+    display:none;
+  }
+
+  .section{
+    padding:
+      90px
+      15px;
+  }
+
+  .section-title h2{
+    font-size:34px;
+    letter-spacing:-2px;
+  }
+
+  .use-grid,
+  .models,
+  .workflow,
+  .capability{
+    grid-template-columns:1fr;
+  }
+
+  .cap-list{
+    grid-template-columns:1fr;
+  }
+
+  .feature-strip{
+    grid-template-columns:1fr 1fr;
+  }
+
+  .feature:nth-child(2):after{
+    display:none;
+  }
+
+  .feature:nth-child(1),
+  .feature:nth-child(2){
+    border-bottom:1px solid var(--line);
+  }
+
+  .terminal-body{
+    padding:20px;
+  }
+
+  .terminal-line{
+    font-size:8px;
+  }
+
+  .final{
+    padding:
+      90px
+      15px;
+  }
+
+  .final-box{
+    padding:
+      60px
+      20px;
+  }
+
+  .final-box h2{
+    font-size:39px;
+    letter-spacing:-2.5px;
+  }
+
+  .footer-inner,
+  .footer-bottom{
+    flex-direction:column;
+  }
+
+  .footer-owner{
+    text-align:left;
+  }
+}
+
+@media(prefers-reduced-motion:reduce){
+
+  *,
+  *:before,
+  *:after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    scroll-behavior:auto!important;
+    transition-duration:.01ms!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PARTICLES -->
+
+<div class="particles" id="particles"></div>
+
+
+<!-- NAVIGATION -->
+
+<nav class="nav" id="navbar">
+
+  <a href="#" class="brand">
+
+    <div class="logo"></div>
+
+    <div class="brand-text">
+      <b>AureonAI</b>
+      <small>AI Intelligence Workspace</small>
+    </div>
+
+  </a>
+
+
+  <div class="nav-center">
+
+    <a href="#use">Use Cases</a>
+    <a href="#capabilities">Capabilities</a>
+    <a href="#models">Models</a>
+    <a href="#workflow">Workflow</a>
+
+  </div>
+
+
+  <div class="nav-right">
+
+    <span class="owner-mini">
+      OWNER: ⏤͟͟͞͞𝗬𝗮𝗻𝘇𝟵𝟬𝟵
+    </span>
+
+    <a
+      href="ai dashboard.html"
+      class="nav-button"
+    >
+      Open Dashboard
+    </a>
+
+  </div>
+
+</nav>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+  <div class="hero-grid"></div>
+
+  <div class="hero-orb"></div>
+
+  <div class="ring one"></div>
+  <div class="ring two"></div>
+  <div class="ring three"></div>
+
+
+  <div class="hero-content">
+
+    <div class="status">
+
+      <i></i>
+
+      AUREONAI SYSTEM ONLINE
+
+    </div>
+
+
+    <h1>
+
+      <span class="line">
+        Think
+      </span>
+
+      <span class="line gradient">
+        Beyond.
+      </span>
+
+    </h1>
+
+
+    <div class="type-row">
+
+      <span class="type-prefix">
+        AI for
+      </span>
+
+      <span class="type-text" id="typingText"></span>
+
+      <span class="cursor"></span>
+
+    </div>
+
+
+    <p class="hero-description">
+
+      AureonAI adalah AI Intelligence Workspace modern
+      untuk coding, bisnis, analisis, riset, produktivitas,
+      penulisan, pembelajaran, brainstorming, dan berbagai
+      pekerjaan digital lainnya.
+
+    </p>
+
+
+    <div class="hero-actions">
+
+      <a
+        href="ai dashboard.html"
+        class="primary"
+      >
+        Start with AureonAI
+      </a>
+
+      <a
+        href="#use"
+        class="secondary"
+      >
+        Explore Capabilities
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- MARQUEE -->
+
+<div class="marquee">
+
+  <div class="marquee-track">
+
+    <span>Artificial Intelligence</span>
+    <span class="dot">◆</span>
+
+    <span>Creative Thinking</span>
+    <span class="dot">◆</span>
+
+    <span>Advanced Reasoning</span>
+    <span class="dot">◆</span>
+
+    <span>Developer Workspace</span>
+    <span class="dot">◆</span>
+
+    <span>Business Intelligence</span>
+    <span class="dot">◆</span>
+
+    <span>Research Assistant</span>
+    <span class="dot">◆</span>
+
+    <span>Artificial Intelligence</span>
+    <span class="dot">◆</span>
+
+    <span>Creative Thinking</span>
+    <span class="dot">◆</span>
+
+    <span>Advanced Reasoning</span>
+    <span class="dot">◆</span>
+
+    <span>Developer Workspace</span>
+    <span class="dot">◆</span>
+
+    <span>Business Intelligence</span>
+    <span class="dot">◆</span>
+
+    <span>Research Assistant</span>
+    <span class="dot">◆</span>
+
+  </div>
+
+</div>
+
+
+<!-- OWNER -->
+
+<div class="owner-wrap reveal">
+
+  <div class="owner-card">
+
+    <div class="owner-left">
+
+      <div class="owner-mark">
+        A
+      </div>
+
+      <div>
+
+        <div class="owner-label">
+          Designed & Developed By
+        </div>
+
+        <div class="owner-name">
+          ⏤͟͟͞͞𝗬𝗮𝗻𝘇𝟵𝟬𝟵
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <div class="owner-desc">
+      Creator of AureonAI Intelligence Workspace
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- USE CASES -->
+
+<section
+  class="section"
+  id="use"
+>
+
+  <div class="section-title reveal">
+
+    <div class="eyebrow">
+      What You Can Do
+    </div>
+
+    <h2>
+      Satu AI untuk hampir
+      semua kebutuhan digital.
+    </h2>
+
+    <p>
+      AureonAI dirancang sebagai workspace serbaguna.
+      Bukan hanya untuk bertanya, tetapi untuk membantu
+      mengembangkan ide, menyelesaikan masalah, membuat
+      sesuatu, dan menyusun pekerjaan secara lebih terstruktur.
+    </p>
+
+  </div>
+
+
+  <div class="use-grid">
+
+    <div class="use-card reveal">
+      <div class="use-number">01 / CODING</div>
+      <h3>Programming & Development</h3>
+      <p>
+        Membantu membuat website, aplikasi, script,
+        API integration, debugging, refactoring,
+        dan pengembangan project.
+      </p>
+    </div>
+
+
+    <div class="use-card reveal">
+      <div class="use-number">02 / BUSINESS</div>
+      <h3>Business & Strategy</h3>
+      <p>
+        Membantu menyusun strategi, ide produk,
+        proposal, SOP, business plan, dan analisis
+        kebutuhan bisnis.
+      </p>
+    </div>
+
+
+    <div class="use-card reveal">
+      <div class="use-number">03 / ANALYSIS</div>
+      <h3>Analysis & Reasoning</h3>
+      <p>
+        Membantu membandingkan informasi, menemukan
+        pola, memecahkan masalah, dan memahami
+        persoalan kompleks.
+      </p>
+    </div>
+
+
+    <div class="use-card reveal">
+      <div class="use-number">04 / CONTENT</div>
+      <h3>Writing & Content</h3>
+      <p>
+        Membuat artikel, dokumentasi, script video,
+        copywriting, deskripsi produk, dan berbagai
+        jenis konten.
+      </p>
+    </div>
+
+
+    <div class="use-card reveal">
+      <div class="use-number">05 / RESEARCH</div>
+      <h3>Research & Learning</h3>
+      <p>
+        Membantu mempelajari konsep, merangkum materi,
+        menjelaskan teori, menyusun catatan, dan
+        memahami topik rumit.
+      </p>
+    </div>
+
+
+    <div class="use-card reveal">
+      <div class="use-number">06 / PRODUCTIVITY</div>
+      <h3>Productivity</h3>
+      <p>
+        Gunakan AI untuk brainstorming, planning,
+        checklist, ide project, dokumentasi,
+        dan pekerjaan rutin.
+      </p>
+    </div>
+
+  </div>
+
+
+  <!-- TERMINAL -->
+
+  <div class="ai-terminal reveal">
+
+    <div class="terminal-head">
+
+      <span class="term-dot"></span>
+      <span class="term-dot"></span>
+      <span class="term-dot"></span>
+
+      <span class="terminal-title">
+        AUREONAI / INTELLIGENCE CORE
+      </span>
+
+    </div>
+
+
+    <div class="terminal-body">
+
+      <div class="terminal-line">
+
+        <span class="prompt">
+          aureon@ai:~$
+        </span>
+
+        <span>
+          analyze project architecture
+        </span>
+
+      </div>
+
+
+      <div class="terminal-line answer">
+
+        <span class="prompt">
+          AI
+        </span>
+
+        <span>
+          Architecture detected. Preparing structured analysis...
+        </span>
+
+      </div>
+
+
+      <div class="terminal-line">
+
+        <span class="prompt">
+          aureon@ai:~$
+        </span>
+
+        <span id="terminalTyping"></span>
+
+        <span class="ai-cursor"></span>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- CAPABILITIES -->
+
+<section
+  class="section"
+  id="capabilities"
+>
+
+  <div class="section-title reveal">
+
+    <div class="eyebrow">
+      Intelligence Capabilities
+    </div>
+
+    <h2>
+      Bukan sekadar chatbot.
+    </h2>
+
+    <p>
+      Workspace AureonAI dirancang agar AI dapat
+      digunakan dengan cara kerja yang fleksibel,
+      terstruktur, dan sesuai kebutuhan pengguna.
+    </p>
+
+  </div>
+
+
+  <div class="capability">
+
+    <div class="cap-card reveal">
+
+      <div class="cap-icon">
+        AI
+      </div>
+
+      <h3>
+        Structured Responses
+      </h3>
+
+      <p>
+        Jawaban dirancang agar mudah dibaca.
+        Penjelasan, langkah kerja, daftar, dan kode
+        dapat dipisahkan dengan jelas.
+      </p>
+
+      <div class="cap-list">
+
+        <div>Clean formatting</div>
+        <div>Clear structure</div>
+        <div>Code separation</div>
+        <div>Readable output</div>
+
+      </div>
+
+    </div>
+
+
+    <div class="cap-card reveal">
+
+      <div class="cap-icon">
+        MODE
+      </div>
+
+      <h3>
+        Multiple AI Behaviors
+      </h3>
+
+      <p>
+        Sesuaikan perilaku AI berdasarkan pekerjaan
+        yang sedang dilakukan.
+      </p>
+
+      <div class="cap-list">
+
+        <div>Professional</div>
+        <div>Business</div>
+        <div>Coding</div>
+        <div>Trading</div>
+        <div>Analysis</div>
+        <div>General</div>
+
+      </div>
+
+    </div>
+
+
+    <div class="cap-card reveal">
+
+      <div class="cap-icon">
+        IMG
+      </div>
+
+      <h3>
+        Visual Understanding
+      </h3>
+
+      <p>
+        Upload gambar untuk membantu AI menganalisis
+        screenshot, desain interface, diagram,
+        foto, atau konten visual lainnya.
+      </p>
+
+      <div class="cap-list">
+
+        <div>Image upload</div>
+        <div>Screenshot analysis</div>
+        <div>Design review</div>
+        <div>Visual context</div>
+
+      </div>
+
+    </div>
+
+
+    <div class="cap-card reveal">
+
+      <div class="cap-icon">
+        DEV
+      </div>
+
+      <h3>
+        Developer Workspace
+      </h3>
+
+      <p>
+        Cocok untuk developer yang membutuhkan
+        partner AI untuk memahami struktur project,
+        menulis kode, mencari bug, dan mengembangkan fitur.
+      </p>
+
+      <div class="cap-list">
+
+        <div>HTML</div>
+        <div>CSS</div>
+        <div>JavaScript</div>
+        <div>Python</div>
+        <div>API</div>
+        <div>Debugging</div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- MODELS -->
+
+<section
+  class="section"
+  id="models"
+>
+
+  <div class="section-title reveal">
+
+    <div class="eyebrow">
+      Intelligence Core
+    </div>
+
+    <h2>
+      Beberapa model.
+      Satu workspace.
+    </h2>
+
+    <p>
+      Pilih model berdasarkan kebutuhan pekerjaan
+      dan gunakan workspace yang sama untuk melanjutkan
+      percakapan serta proses kerja.
+    </p>
+
+  </div>
+
+
+  <div class="models">
+
+    <div class="model reveal">
+
+      <div class="model-icon">
+        A
+      </div>
+
+      <h3>
+        Aureon AI
+      </h3>
+
+      <p>
+        Model general-purpose untuk percakapan,
+        ide, penjelasan, produktivitas, dan
+        kebutuhan sehari-hari.
+      </p>
+
+      <span class="model-tag">
+        GENERAL INTELLIGENCE
+      </span>
+
+    </div>
+
+
+    <div class="model reveal">
+
+      <div class="model-icon">
+        Q
+      </div>
+
+      <h3>
+        Qwen
+      </h3>
+
+      <p>
+        Model serbaguna untuk reasoning,
+        pemecahan masalah, pemahaman konteks,
+        dan berbagai tugas berbasis teks.
+      </p>
+
+      <span class="model-tag">
+        REASONING
+      </span>
+
+    </div>
+
+
+    <div class="model reveal">
+
+      <div class="model-icon">
+        D
+      </div>
+
+      <h3>
+        DeepSeek V3.1
+      </h3>
+
+      <p>
+        Cocok untuk programming, reasoning,
+        technical problem solving,
+        dan pengembangan software.
+      </p>
+
+      <span class="model-tag">
+        CODING / REASONING
+      </span>
+
+    </div>
+
+
+    <div class="model reveal">
+
+      <div class="model-icon">
+        K
+      </div>
+
+      <h3>
+        Kimi K2.1
+      </h3>
+
+      <p>
+        Cocok untuk konteks panjang, dokumentasi,
+        eksplorasi ide, dan pekerjaan dengan
+        konteks luas.
+      </p>
+
+      <span class="model-tag">
+        LONG CONTEXT
+      </span>
+
+    </div>
+
+  </div>
+
+
+  <div class="feature-strip reveal">
+
+    <div class="feature">
+      <strong>04</strong>
+      <span>AI Models</span>
+    </div>
+
+    <div class="feature">
+      <strong>06+</strong>
+      <span>Work Styles</span>
+    </div>
+
+    <div class="feature">
+      <strong>01</strong>
+      <span>Workspace</span>
+    </div>
+
+    <div class="feature">
+      <strong>24/7</strong>
+      <span>Availability</span>
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- WORKFLOW -->
+
+<section
+  class="section"
+  id="workflow"
+>
+
+  <div class="section-title reveal">
+
+    <div class="eyebrow">
+      Workflow
+    </div>
+
+    <h2>
+      Dari ide menjadi hasil.
+    </h2>
+
+    <p>
+      Proses dibuat sederhana sehingga pengguna
+      dapat langsung masuk ke pekerjaan tanpa
+      interface yang rumit.
+    </p>
+
+  </div>
+
+
+  <div class="workflow">
+
+    <div class="step reveal">
+
+      <div class="step-num">
+        01
+      </div>
+
+      <h3>
+        Choose Model
+      </h3>
+
+      <p>
+        Pilih model AI yang paling sesuai
+        dengan pekerjaan yang ingin dilakukan.
+      </p>
+
+    </div>
+
+
+    <div class="step reveal">
+
+      <div class="step-num">
+        02
+      </div>
+
+      <h3>
+        Set Behavior
+      </h3>
+
+      <p>
+        Tentukan gaya kerja seperti Professional,
+        Business, Coding, Trading, atau Analysis.
+      </p>
+
+    </div>
+
+
+    <div class="step reveal">
+
+      <div class="step-num">
+        03
+      </div>
+
+      <h3>
+        Give Context
+      </h3>
+
+      <p>
+        Berikan instruksi, pertanyaan, atau
+        upload gambar yang diperlukan.
+      </p>
+
+    </div>
+
+
+    <div class="step reveal">
+
+      <div class="step-num">
+        04
+      </div>
+
+      <h3>
+        Build Result
+      </h3>
+
+      <p>
+        Gunakan output AI untuk menyelesaikan,
+        mengembangkan, dan menyempurnakan pekerjaan.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- FINAL -->
+
+<section class="final">
+
+  <div class="final-box reveal">
+
+    <div class="eyebrow">
+      AureonAI Workspace
+    </div>
+
+    <h2>
+      Your ideas.<br>
+      Amplified by intelligence.
+    </h2>
+
+    <p>
+      Satu workspace untuk berpikir, membuat,
+      menganalisis, belajar, coding, merencanakan,
+      dan menyelesaikan pekerjaan digital.
+    </p>
+
+
+    <div class="hero-actions">
+
+      <a
+        href="ai dashboard.html"
+        class="primary"
+      >
+        Launch AureonAI
+      </a>
+
+      <a
+        href="#models"
+        class="secondary"
+      >
+        Explore Models
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+  <div class="footer-inner">
+
+    <div>
+
+      <div class="footer-brand">
+
+        <div class="logo"></div>
+
+        <b>
+          AureonAI
+        </b>
+
+      </div>
+
+      <div class="footer-text">
+        AI Intelligence Workspace
+      </div>
+
+    </div>
+
+
+    <div class="footer-owner">
+
+      <div>
+        CREATED & DEVELOPED BY
+      </div>
+
+      <strong>
+        ⏤͟͟͞͞𝗬𝗮𝗻𝘇𝟵𝟬𝟵
+      </strong>
+
+      <div>
+        AureonAI Intelligence Workspace
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <div class="footer-bottom">
+
+    <span>
+      © 2026 AureonAI. All rights reserved.
+    </span>
+
+    <span>
+      Intelligence, Refined.
+    </span>
+
+  </div>
+
+</footer>
+
+
+<script>
+
+/* =========================
+   MOUSE LIGHT
+========================= */
+
+document.addEventListener(
+  "pointermove",
+  function(e){
+
+    document.documentElement.style
+      .setProperty(
+        "--mx",
+        e.clientX + "px"
+      );
+
+    document.documentElement.style
+      .setProperty(
+        "--my",
+        e.clientY + "px"
+      );
+
+  }
+);
+
+
+/* =========================
+   NAVBAR
+========================= */
+
+const navbar =
+  document.getElementById("navbar");
+
+window.addEventListener(
+  "scroll",
+  function(){
+
+    if(window.scrollY > 30){
+
+      navbar.classList.add("scrolled");
+
+    }else{
+
+      navbar.classList.remove("scrolled");
+
+    }
+
+  },
+  {passive:true}
+);
+
+
+/* =========================
+   PARTICLES
+========================= */
+
+const particles =
+  document.getElementById("particles");
+
+for(let i=0;i<55;i++){
+
+  const p =
+    document.createElement("span");
+
+  p.className="particle";
+
+  p.style.left =
+    Math.random()*100 + "%";
+
+  p.style.animationDuration =
+    (8 + Math.random()*16) + "s";
+
+  p.style.animationDelay =
+    (-Math.random()*20) + "s";
+
+  p.style.opacity =
+    .25 + Math.random()*.7;
+
+  const size =
+    1 + Math.random()*2;
+
+  p.style.width=size+"px";
+  p.style.height=size+"px";
+
+  particles.appendChild(p);
+
+}
+
+
+/* =========================
+   TYPEWRITER HERO
+========================= */
+
+const typingText =
+  document.getElementById("typingText");
+
+const words = [
+  "coding",
+  "business",
+  "research",
+  "creativity",
+  "productivity",
+  "analysis",
+  "learning",
+  "your ideas"
+];
+
+let wordIndex=0;
+let charIndex=0;
+let deleting=false;
+
+function typeWriter(){
+
+  const word =
+    words[wordIndex];
+
+  if(!deleting){
+
+    typingText.textContent =
+      word.substring(
+        0,
+        charIndex + 1
+      );
+
+    charIndex++;
+
+    if(charIndex === word.length){
+
+      deleting=true;
+
+      setTimeout(
+        typeWriter,
+        1200
+      );
+
+      return;
+
+    }
+
+  }else{
+
+    typingText.textContent =
+      word.substring(
+        0,
+        charIndex - 1
+      );
+
+    charIndex--;
+
+    if(charIndex === 0){
+
+      deleting=false;
+
+      wordIndex =
+        (wordIndex + 1)
+        % words.length;
+
+    }
+
+  }
+
+  setTimeout(
+    typeWriter,
+    deleting ? 45 : 85
+  );
+}
+
+typeWriter();
+
+
+/* =========================
+   TERMINAL TYPING
+========================= */
+
+const terminalTyping =
+  document.getElementById(
+    "terminalTyping"
+  );
+
+const terminalWords = [
+  "generate optimized solution",
+  "analyze business strategy",
+  "summarize research",
+  "build a modern interface",
+  "debug javascript project"
+];
+
+let terminalIndex=0;
+let terminalChar=0;
+let terminalDelete=false;
+
+function terminalWriter(){
+
+  const text =
+    terminalWords[
+      terminalIndex
+    ];
+
+  if(!terminalDelete){
+
+    terminalTyping.textContent =
+      text.substring(
+        0,
+        terminalChar + 1
+      );
+
+    terminalChar++;
+
+    if(
+      terminalChar ===
+      text.length
+    ){
+
+      terminalDelete=true;
+
+      setTimeout(
+        terminalWriter,
+        1300
+      );
+
+      return;
+
+    }
+
+  }else{
+
+    terminalTyping.textContent =
+      text.substring(
+        0,
+        terminalChar - 1
+      );
+
+    terminalChar--;
+
+    if(terminalChar===0){
+
+      terminalDelete=false;
+
+      terminalIndex =
+        (terminalIndex+1)
+        % terminalWords.length;
+
+    }
+
+  }
+
+  setTimeout(
+    terminalWriter,
+    terminalDelete ? 35 : 70
+  );
+}
+
+terminalWriter();
+
+
+/* =========================
+   SCROLL REVEAL
+========================= */
+
+const observer =
+  new IntersectionObserver(
+    function(entries){
+
+      entries.forEach(
+        function(entry){
+
+          if(
+            entry.isIntersecting
+          ){
+
+            entry.target
+              .classList
+              .add("show");
+
+            observer.unobserve(
+              entry.target
+            );
+
+          }
+
+        }
+      );
+
+    },
+    {
+      threshold:.12,
+      rootMargin:
+        "0px 0px -45px 0px"
+    }
+  );
+
+
+document
+  .querySelectorAll(".reveal")
+  .forEach(
+    function(el){
+
+      observer.observe(el);
+
+    }
+  );
+
+
+/* =========================
+   STAGGER ANIMATION
+========================= */
+
+const groups = [
+  ".use-grid .use-card",
+  ".models .model",
+  ".workflow .step",
+  ".capability .cap-card"
+];
+
+groups.forEach(
+  function(selector){
+
+    document
+      .querySelectorAll(selector)
+      .forEach(
+        function(card,index){
+
+          card.style.transitionDelay =
+            (index * 75) + "ms";
+
+        }
+      );
+
+  }
+);
+
+
+/* =========================
+   SMOOTH ANCHORS
+========================= */
+
+document
+  .querySelectorAll(
+    'a[href^="#"]'
+  )
+  .forEach(
+    function(link){
+
+      link.addEventListener(
+        "click",
+        function(e){
+
+          const id =
+            this.getAttribute(
+              "href"
+            );
+
+          if(id === "#"){
+            return;
+          }
+
+          const target =
+            document.querySelector(
+              id
+            );
+
+          if(target){
+
+            e.preventDefault();
+
+            target.scrollIntoView({
+              behavior:"smooth",
+              block:"start"
+            });
+
+          }
+
+        }
+      );
+
+    }
+  );
+
+
+/* =========================
+   CARD TILT
+========================= */
+
+document
+  .querySelectorAll(
+    ".use-card,.model,.cap-card"
+  )
+  .forEach(
+    function(card){
+
+      card.addEventListener(
+        "mousemove",
+        function(e){
+
+          if(
+            window.innerWidth < 700
+          ){
+            return;
+          }
+
+          const rect =
+            card.getBoundingClientRect();
+
+          const x =
+            e.clientX - rect.left;
+
+          const y =
+            e.clientY - rect.top;
+
+          const rotateY =
+            ((x / rect.width)-.5)
+            * 5;
+
+          const rotateX =
+            ((y / rect.height)-.5)
+            * -5;
+
+          card.style.transform =
+            `perspective(900px)
+             translateY(-7px)
+             rotateX(${rotateX}deg)
+             rotateY(${rotateY}deg)`;
+
+        }
+      );
+
+
+      card.addEventListener(
+        "mouseleave",
+        function(){
+
+          card.style.transform="";
+
+        }
+      );
+
+    }
+  );
+
+
+/* =========================
+   ACTIVE NAV
+========================= */
+
+const sections =
+  document.querySelectorAll(
+    "section[id]"
+  );
+
+const navLinks =
+  document.querySelectorAll(
+    ".nav-center a"
+  );
+
+window.addEventListener(
+  "scroll",
+  function(){
+
+    let current="";
+
+    sections.forEach(
+      function(section){
+
+        const top =
+          section.offsetTop - 150;
+
+        if(
+          window.scrollY >= top
+        ){
+          current =
+            section.getAttribute(
+              "id"
+            );
+        }
+
+      }
+    );
+
+    navLinks.forEach(
+      function(link){
+
+        link.style.color =
+          link.getAttribute("href")
+          === "#" + current
+            ? "#ffffff"
+            : "";
+
+      }
+    );
+
+  },
+  {passive:true}
+);
+
+</script>
+
+</body>
+</html>
